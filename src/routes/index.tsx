@@ -15,7 +15,6 @@ import { useLetterSession } from "@/components/letter-session";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { analysisInput, requestConfig, type AnalysisInput } from "@/config/analysis";
 import { reviewedAnalysisInput } from "@/lib/analysis-input";
-import togetherImage from "@/assets/gemeinsam_am_brieftisch.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
@@ -143,7 +142,7 @@ function Index() {
         </div>
       </section>
       <section className="home-origin" aria-labelledby="origin-title">
-        <div className="home-section-inner"><h2 id="origin-title">Warum es Postkompass gibt</h2><div><img className="home-origin-image" src={togetherImage.url} width={1448} height={1086} loading="lazy" alt="Zwei Frauen sitzen am Küchentisch und schauen gemeinsam lächelnd auf einen Behördenbrief."/><p>Ich kam mit 15 als Geflüchtete aus Bosnien nach Deutschland. Heute dolmetsche ich nebenberuflich und oft ehrenamtlich für Familien – und sehe jeden Tag, wie viel an einem einzigen Brief hängen kann.</p><div className="home-origin-signature"><strong>Melisa Mustafovic-Brüstle</strong><Link to="/ueber-uns">Weiterlesen<ArrowRight size={17} aria-hidden="true"/></Link></div></div></div>
+        <div className="home-section-inner"><h2 id="origin-title">Warum es Postkompass gibt</h2><div><p>Ich kam mit 15 als Geflüchtete aus Bosnien nach Deutschland. Heute dolmetsche ich nebenberuflich und oft ehrenamtlich für Familien – und sehe jeden Tag, wie viel an einem einzigen Brief hängen kann.</p><div className="home-origin-signature"><strong>Melisa Mustafovic-Brüstle</strong><Link to="/ueber-uns">Weiterlesen<ArrowRight size={17} aria-hidden="true"/></Link></div></div></div>
       </section>
     </main>
     {prepared && <LetterRedactor pages={prepared.pages} text={prepared.text} inputMode={inputMode} language={translate ? language : "de"} reviewSettings={reviewSettings} onCancel={() => setPrepared(null)} onSend={sendReviewed}/>}

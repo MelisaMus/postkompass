@@ -579,7 +579,6 @@ button, input, textarea { font: inherit; }
 .home-origin { border-top: 1px solid var(--home-divider); }
 .home-origin .home-section-inner { display: grid; grid-template-columns: 1fr 1.8fr; gap: 64px; }
 .home-origin p { font-size: 20px; line-height: 1.6; color: var(--home-copy); }
-.home-origin-image { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; border: 1px solid var(--home-divider); margin-bottom: 24px; }
 .home-origin-signature { margin-top: 24px; display: flex; align-items: center; flex-wrap: wrap; gap: 16px 24px; font-size: 17px; }
 .home-origin a { display: inline-flex; align-items: center; gap: 8px; color: var(--primary); font-weight: 700; text-decoration: underline; }
 .home-footer { border-top: 1px solid var(--home-divider); }
