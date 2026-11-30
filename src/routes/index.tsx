@@ -147,7 +147,7 @@ function Index() {
         <div>
           <h2 id="origin-title">Warum es Postkompass gibt</h2>
           <p>Mit 15 Jahren kam ich als Kriegsflüchtling aus Bosnien nach Deutschland. Schon damals habe ich Behördenbriefe für meine Eltern und meine Familie übersetzt.</p>
-          <p>Heute arbeite ich seit vielen Jahren als Dolmetscherin. Ich weiß, wie viel Sorge ein unverständlicher Brief auslöst. Postkompass soll helfen, ihn gemeinsam zu verstehen – und den nächsten Schritt zu kennen.</p>
+          <p>Heute arbeite ich seit vielen Jahren nebenberuflich und oft ehrenamtlich als Dolmetscherin. Ich weiß, wie viel Sorge ein unverständlicher Brief auslöst. Postkompass soll helfen, ihn gemeinsam zu verstehen – und den nächsten Schritt zu kennen.</p>
           <p className="origin-signature">Melisa Mustafovic-Brüstle</p>
         </div>
       </section>
