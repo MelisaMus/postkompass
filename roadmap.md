@@ -1,4 +1,6 @@
 # Brief verstehen
+- [x] CSV mit genau zwölf Werten und Fristenvergleich bei Teilweise: 52 Tests bestanden; echter Testlauf mit Brief 8 und CSV-Download auf Handy/Desktop geprüft.
+- [ ] Dritte angekündigte Korrektur an der KI-Anbindung: Inhalt fehlt, Rückfrage offen.
 - [x] Neue Startseite für Handy und Desktop gestalten und prüfen.
 - [x] Freigegebene Gestaltung auf alle übrigen Seiten, Prüfdialoge und die vierstufige Anzeige übertragen; 119 Tests sowie alle Seiten und echten Briefablauf bei Handy-/Desktopgrößen geprüft.
 - [x] Lokale OCR mit selbst ausgelieferten Dateien und umschaltbarem Textweg ergänzen.
@@ -29,4 +31,4 @@
 - [x] Datenschutzerklärung und README laut Einwilligungs-Anhang aktualisieren; Vertragsprüfpunkte nur in der Entwicklung markieren.
 - [x] Einwilligungsregeln testen und Ablauf auf kleinen sowie großen Bildschirmen prüfen.
 
-- [x] Testbank für den Modellvergleich (/test/lauf, nur bei TESTMODUS) mit den 12 Testbriefen; Seite bei TESTMODUS=true im Browser noch ungeprüft.
+- [x] Testbank für den Modellvergleich (/test/lauf, nur bei TESTMODUS) mit den 12 Testbriefen; Seite bei TESTMODUS=true und echter Einzeltest mit CSV im Browser geprüft.

@@ -46,4 +46,9 @@ describe("Fristberechnung", () => {
   it("empfiehlt sieben Tage vor dem Enddatum", () => {
     expect(calculateDeadline(relative, options).recommendation).toBe("2026-12-21");
   });
+  it("liefert den tatsächlichen Rechenweg mit bundesweitem Feiertag und Wochenende", () => {
+    const result = calculateDeadline(relative, { ...options, letterDate: "2026-11-27", arrivalDate: "2026-12-01" });
+    expect(result.date).toBe("2027-01-04");
+    expect(result.trace).toEqual({ baseDate: "2026-12-01", unadjustedDate: "2027-01-01", skippedDays: [{ date: "2027-01-01", reason: "Neujahr" }, { date: "2027-01-02", reason: "Samstag" }, { date: "2027-01-03", reason: "Sonntag" }] });
+  });
 });

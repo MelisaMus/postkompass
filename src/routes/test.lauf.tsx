@@ -8,12 +8,12 @@ import { Textarea } from "@/components/ui/textarea";
 import { languages } from "@/config/languages";
 import { testbenchConfig, type TestVariant } from "@/config/testbench";
 import { getTestbench, runTestLetter } from "@/lib/testbench.functions";
-import { buildCsv, gradeDeadlines, gradeQuote, gradeUrgent, letterDeadlines, letterText, testLetters, type Grade, type TestRun } from "@/lib/testbench";
-import { localDateInput } from "@/lib/deadlines";
+import { buildCsv, compareDeadlines, gradeDeadlines, gradeQuote, gradeUrgent, letterDeadlines, letterText, testLetters, type DeadlineComparisonItem, type Grade, type TestRun } from "@/lib/testbench";
+import { formatDate, localDateInput } from "@/lib/deadlines";
 import { downloadFile } from "@/lib/letter-exports";
 
 export const Route = createFileRoute("/test/lauf")({
-  head: () => ({ meta: [{ title: "Testbank | Postkompass" }, { name: "robots", content: "noindex, nofollow" }] }),
+  head: () => ({ meta: [{ title: "Testbank | Postkompass" }, { name: "description", content: "Modellvergleich mit erfundenen Behördenbriefen, Fristenprüfung und CSV-Auswertung." }, { property: "og:title", content: "Testbank | Postkompass" }, { property: "og:description", content: "Modellvergleich mit erfundenen Behördenbriefen, Fristenprüfung und CSV-Auswertung." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }, { name: "robots", content: "noindex, nofollow" }] }),
   loader: () => getTestbench(),
   component: TestBench,
   errorComponent: ({ error }) => <StartShell><main id="hauptinhalt" className="page-main"><p role="alert">{error instanceof Error ? error.message : "Fehler"}</p></main></StartShell>,
@@ -40,7 +40,8 @@ function TestBench() {
     cancelled.current = false; setBusy(true);
     for (const [index, job] of jobs.entries()) {
       if (cancelled.current) break;
-      const letter = testLetters.find((item) => item.nr === job.nr)!;
+      const letter = testLetters.find((item) => item.nr === job.nr);
+      if (!letter) continue;
       setStatus(`${index + 1} von ${jobs.length}: Brief ${job.nr} · ${job.variante} · ${job.modell}`);
       const today = localDateInput(new Date());
       try {
@@ -97,10 +98,18 @@ function Choice<T extends string | number>({ label, options, value, onChange }: 
 
 function RunCard({ run, onChange }: { run: TestRun; onChange: (patch: Partial<TestRun>) => void }) {
   const grades: Grade[] = ["Ja", "Teilweise", "Nein"];
+  const original = testLetters.find((letter) => letter.nr === run.nr);
+  const comparison = run.frist === "Teilweise" && original && run.german ? compareDeadlines(original, run.german) : null;
   return <section className="testbench-run" aria-label={`Brief ${run.nr}, ${run.variante}, ${run.modell}`}>
     <h2>Brief {run.nr} · {run.variante} · {run.modell}</h2>
     <p>Frist richtig: <strong>{run.frist ?? "Nein"}</strong> · Zitat richtig: <strong>{run.zitat ?? "Nein"}</strong> · Dringend-Hinweis richtig: <strong>{run.dringend ?? "Nein"}</strong> · JSON gültig: <strong>{run.jsonGueltig ? "Ja" : "Nein"}</strong> · Versuche: {run.versuche} · Dauer: {run.dauer.toFixed(1)} s</p>
     {run.fehler && <p role="alert">{run.fehler}</p>}
+    {comparison && <div className="testbench-comparison" role="region" aria-label="Fristenvergleich">
+      <h3>Fristenvergleich</h3>
+      <div className="testbench-comparison-context"><p>Briefdatum erwartet: {original?.briefdatum ? formatDate(original.briefdatum) : "Nicht angegeben"} · Erkannt: {run.german?.briefdatum ? formatDate(run.german.briefdatum) : "Nicht erkannt"}</p><p>Ankunft: {original ? formatDate(original.ankunftsdatum) : "Unbekannt"} · Erkannte Zustellart: {run.german?.zustellart}</p></div>
+      <div className="testbench-deadline-columns"><DeadlineList title="Erwartete Fristen" items={comparison.expected}/><DeadlineList title="Berechnete Fristen" items={comparison.calculated}/></div>
+      {original?.erwartet.besonderheit && <p>{original.erwartet.besonderheit}</p>}
+    </div>}
     {run.german && <div className="testbench-columns">
       <div><h3>Leichtes Deutsch</h3><p>{run.german.zusammenfassung_de}</p><ul>{run.german.todos.map((todo, index) => <li key={index}>{todo.text_de}</li>)}</ul><h4>Warnungen</h4><ul>{run.german.warnungen.map((warning, index) => <li key={index}>{warning.de}</li>)}</ul></div>
       <div lang={run.sprache} dir={run.sprache === "ar" ? "rtl" : undefined}><h3>Übersetzung</h3>{run.target ? <><p>{run.target.zusammenfassung_ziel}</p><ul>{run.target.todos.map((todo, index) => <li key={index}>{todo.text_ziel}</li>)}</ul><h4>Warnungen</h4><ul>{run.target.warnungen.map((warning, index) => <li key={index}>{warning.ziel}</li>)}</ul></> : <p>Keine Übersetzung.</p>}</div>
@@ -111,4 +120,13 @@ function RunCard({ run, onChange }: { run: TestRun; onChange: (patch: Partial<Te
     <label className="field-label" htmlFor={`notes-${run.id}`}>Notizen</label>
     <Textarea id={`notes-${run.id}`} value={run.notizen} onChange={(event) => onChange({ notizen: event.target.value })}/>
   </section>;
+}
+
+function DeadlineList({ title, items }: { title: string; items: DeadlineComparisonItem[] }) {
+  return <div><h4>{title}</h4>{items.length === 0 ? <p>Keine Fristen.</p> : <ol className="testbench-deadline-list">{items.map((item, index) => <li key={index}>
+    <p><strong>{item.date ? formatDate(item.date) : "Nicht berechenbar"}</strong> · {item.matches ? "Übereinstimmung" : "Abweichung / fehlt auf der anderen Seite"}</p>
+    <dl><dt>Fristart</dt><dd>{item.kind}</dd><dt>Ausgangsdatum</dt><dd>{item.trace?.baseDate ? formatDate(item.trace.baseDate) : item.kind.toLowerCase() === "fest" ? "Keines – festes Datum im Brief" : "Nicht angegeben / nicht berechenbar"}</dd><dt>Fristende vor Verschiebung</dt><dd>{item.trace?.unadjustedDate ? formatDate(item.trace.unadjustedDate) : "Nicht angegeben / nicht berechenbar"}</dd><dt>Feiertags-/Wochenendverschiebung</dt><dd>{item.trace?.unadjustedDate ? item.trace.skippedDays.length ? <ul>{item.trace.skippedDays.map((day) => <li key={day.date}>{formatDate(day.date)}: {day.reason}</li>)}</ul> : "Keine" : "Nicht angegeben"}</dd></dl>
+    {item.uncertain && <p>Unsichere Berechnung – Frist bitte selbst prüfen.</p>}
+    {item.quote && <blockquote>{item.quote}</blockquote>}
+  </li>)}</ol>}</div>;
 }

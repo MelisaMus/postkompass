@@ -751,3 +751,14 @@ svg { stroke-width: 1.8; }
 .testbench-columns { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
 .testbench-columns ul { list-style: disc; padding-left: 1.25rem; }
 .testbench-choice { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.testbench-run { min-width: 0; overflow-wrap: anywhere; }
+.testbench-comparison { display: grid; gap: 16px; border-top: 1px solid var(--border); padding-top: 16px; }
+.testbench-comparison-context { color: var(--muted-foreground); }
+.testbench-deadline-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.testbench-deadline-columns > div { min-width: 0; }
+.testbench-deadline-list { list-style: decimal; padding-left: 24px; }
+.testbench-deadline-list > li { padding: 16px 0; border-bottom: 1px solid var(--border); }
+.testbench-deadline-list dt { font-weight: 700; margin-top: 8px; }
+.testbench-deadline-list dd { margin: 0; }
+.testbench-deadline-list blockquote { margin-top: 12px; border-left: 2px solid var(--border); padding-left: 12px; color: var(--muted-foreground); }
+@media (max-width: 399px) { .testbench-deadline-columns { grid-template-columns: minmax(0, 1fr); } }

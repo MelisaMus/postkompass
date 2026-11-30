@@ -1,7 +1,8 @@
 import { z } from "zod";
 import testLetterData from "@/test/testbriefe.json";
 import { testbenchConfig, type TestVariant } from "@/config/testbench";
-import { calculateDeadline } from "./calculate-deadlines";
+import { businessDayAdjustment, calculateDeadline, type DeadlineTrace } from "./calculate-deadlines";
+import { expectedDeadlineInputs } from "@/config/testbench-deadlines";
 import { urgentAdvice } from "./urgent-advice";
 import { joinReviewedPages } from "./analysis-input";
 import type { Letter } from "./letter-schema";
@@ -27,6 +28,23 @@ const normalize = (value: string) => value.replace(/\s+/g, " ").trim().toLowerCa
 
 export function letterDeadlines(letter: Letter, arrivalDate: string) {
   return letter.fristen.map((deadline) => calculateDeadline(deadline, { letterDate: letter.briefdatum, arrivalDate, delivery: letter.zustellart }));
+}
+
+export type DeadlineComparisonItem = { date: string | null; kind: string; trace: DeadlineTrace | undefined; matches: boolean; uncertain: boolean; quote?: string };
+export function compareDeadlines(expected: TestLetter, found: Letter): { expected: DeadlineComparisonItem[]; calculated: DeadlineComparisonItem[] } {
+  const calculated = letterDeadlines(found, expected.ankunftsdatum);
+  return {
+    expected: expected.erwartet.fristen.map((deadline, index) => {
+      const input = expectedDeadlineInputs[expected.nr]?.[index];
+      return { date: deadline.datum, kind: deadline.art, matches: calculated.some((item) => item.date === deadline.datum), uncertain: false,
+        trace: input ? { ...input, skippedDays: input.baseDate ? businessDayAdjustment(input.unadjustedDate).skippedDays : [] } : undefined };
+    }),
+    calculated: calculated.map((deadline, index) => {
+      const source = found.fristen[index];
+      const kind = source?.typ === "fest" ? "Fest" : `Relativ: ${source?.dauer ?? "?"} ${source?.einheit ?? "?"} ab ${source?.bezug ?? "?"}`;
+      return { date: deadline.date, kind, trace: deadline.trace, matches: expected.erwartet.fristen.some((item) => item.datum === deadline.date), uncertain: deadline.uncertain, quote: deadline.quote };
+    }),
+  };
 }
 
 /** Ja = alle erwarteten Fristen gefunden (und keine erfunden, falls keine erwartet), Teilweise = mindestens eine, sonst Nein. */
@@ -62,7 +80,11 @@ function cell(value: string | number | undefined): string {
   return /[;"\n\r]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 }
 
+type CsvValues<Columns extends readonly string[]> = { [Index in keyof Columns]: string | number | undefined };
 export function buildCsv(runs: TestRun[]): string {
-  const rows = runs.map((run) => [run.nr, run.variante, run.frist ?? "Nein", run.zitat ?? "Nein", run.warnungen, run.dringend ?? "Nein", run.deutsch, run.uebersetzung, run.jsonGueltig ? "Ja" : "Nein", run.dauer.toFixed(1).replace(".", ","), run.modell, run.notizen].map(cell).join(";"));
+  const rows = runs.map((run) => {
+    const values: CsvValues<typeof testbenchConfig.csvColumns> = [run.nr, run.variante, run.frist ?? "Nein", run.zitat ?? "Nein", run.warnungen, run.dringend ?? "Nein", run.deutsch, run.uebersetzung, run.jsonGueltig ? "Ja" : "Nein", run.dauer.toFixed(1).replace(".", ","), run.modell, run.notizen];
+    return values.map(cell).join(";");
+  });
   return "\uFEFF" + [testbenchConfig.csvColumns.join(";"), ...rows].join("\r\n") + "\r\n";
 }
