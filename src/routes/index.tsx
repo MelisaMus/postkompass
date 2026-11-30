@@ -142,6 +142,15 @@ function Index() {
         </aside>
       </div>
       <div className="trust-line"><span><LockKeyhole size={14}/> Wir speichern deine Briefe nicht</span><span><FileCheck2 size={14}/> Kein Konto nötig</span><span><MessageCircle size={14}/> {languages.length} Zielsprachen</span></div>
+      <section className="origin-story" aria-labelledby="origin-title">
+        <span className="aside-icon"><HeartHandshake size={20}/></span>
+        <div>
+          <h2 id="origin-title">Warum es Postkompass gibt</h2>
+          <p>Mit 15 Jahren kam ich als Kriegsflüchtling aus Bosnien nach Deutschland. Schon damals habe ich Behördenbriefe für meine Eltern und meine Familie übersetzt.</p>
+          <p>Heute arbeite ich seit vielen Jahren als Dolmetscherin. Ich weiß, wie viel Sorge ein unverständlicher Brief auslöst. Postkompass soll helfen, ihn gemeinsam zu verstehen – und den nächsten Schritt zu kennen.</p>
+          <p className="origin-signature">Melisa Mustafovic-Brüstle</p>
+        </div>
+      </section>
     </main>
     {prepared && <LetterRedactor pages={prepared.pages} text={prepared.text} inputMode={inputMode} language={translate ? language : "de"} onCancel={() => setPrepared(null)} onSend={sendReviewed}/>}
   </BriefShell>;

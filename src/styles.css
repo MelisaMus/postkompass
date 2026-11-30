@@ -479,3 +479,9 @@ button, input, textarea { font: inherit; }
   .consent-print .translation { margin-top: 24px; }
   .consent-signature { margin-top: 40px; font-size: 17px; }
 }
+
+.origin-story { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 16px; max-width: 720px; margin: 36px auto 0; padding: 24px; border-radius: 18px; background: var(--card); border: 1px solid var(--border); }
+.origin-story h2 { font-size: 20px; font-weight: 600; margin-bottom: 10px; }
+.origin-story p { font-size: 17px; line-height: 1.6; color: var(--foreground); margin-bottom: 10px; }
+.origin-story .origin-signature { font-style: italic; color: var(--muted-foreground); margin-bottom: 0; }
+@media (max-width: 640px) { .origin-story { grid-template-columns: minmax(0,1fr); padding: 20px; } }
