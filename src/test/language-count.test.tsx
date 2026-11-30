@@ -21,7 +21,7 @@ describe("Sprachzahl auf der Startseite", () => {
     const index = createRoute({ getParentRoute: () => root, path: "/", component: Route.options.component as never });
     const router = createRouter({ routeTree: root.addChildren([index]), history: createMemoryHistory({ initialEntries: ["/"] }) });
     render(<LetterSessionProvider><RouterProvider router={router as never}/></LetterSessionProvider>);
-    expect(await screen.findByText(`${languages.length} Zielsprachen`)).toBeTruthy();
+    expect(await screen.findByText(new RegExp(`${languages.length} Sprachen`))).toBeTruthy();
     expect(screen.queryByText("9 Zielsprachen")).toBeNull();
   });
 });

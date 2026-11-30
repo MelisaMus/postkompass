@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight, Check, LoaderCircle, ShieldCheck, SquareDashed, Undo2, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -11,9 +11,9 @@ import type { LanguageCode } from "@/config/languages";
 import { OcrTextReview } from "./ocr-text-review";
 import type { OcrPage, OcrProgress } from "@/lib/ocr-letter";
 
-type Props = { pages: string[]; text: string; language?: LanguageCode | "de"; inputMode?: AnalysisInput; onCancel: () => void; onSend: (pages: string[], text: string) => Promise<void> };
+type Props = { pages: string[]; text: string; language?: LanguageCode | "de"; inputMode?: AnalysisInput; reviewSettings?: ReactNode; onCancel: () => void; onSend: (pages: string[], text: string) => Promise<void> };
 
-export function LetterRedactor({ pages, text, language = "ro", inputMode = "image", onCancel, onSend }: Props) {
+export function LetterRedactor({ pages, text, language = "ro", inputMode = "image", reviewSettings, onCancel, onSend }: Props) {
   const [pageIndex, setPageIndex] = useState(0);
   const [masks, setMasks] = useState<Record<number, Redaction[]>>({});
   const [reviewed, setReviewed] = useState<number[]>([]);
@@ -127,6 +127,7 @@ export function LetterRedactor({ pages, text, language = "ro", inputMode = "imag
         <DialogDescription className="mt-2 text-base">Noch nichts gesendet. Keine automatische Erkennung. Bitte alle Seiten prüfen.</DialogDescription>
       </header>
       <div className="redactor-body">
+        {reviewSettings}
         <div className="redactor-toolbar">
           <Button variant="ghost" size="icon" title="Vorherige Seite" aria-label="Vorherige Seite" disabled={busy || pageIndex === 0} onClick={() => setPageIndex(pageIndex - 1)}><ArrowLeft/></Button>
           <strong aria-live="polite">{onText ? "Eingefügter Text" : `Seite ${pageIndex + 1} von ${pages.length}`}</strong>

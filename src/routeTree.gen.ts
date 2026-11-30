@@ -10,13 +10,20 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BarrierefreiheitRouteImport } from './routes/barrierefreiheit'
 import { Route as DatenschutzRouteImport } from './routes/datenschutz'
 import { Route as ErgebnisRouteImport } from './routes/ergebnis'
 import { Route as ImpressumRouteImport } from './routes/impressum'
+import { Route as UeberUnsRouteImport } from './routes/ueber-uns'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BarrierefreiheitRoute = BarrierefreiheitRouteImport.update({
+  id: '/barrierefreiheit',
+  path: '/barrierefreiheit',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DatenschutzRoute = DatenschutzRouteImport.update({
@@ -34,39 +41,71 @@ const ImpressumRoute = ImpressumRouteImport.update({
   path: '/impressum',
   getParentRoute: () => rootRouteImport,
 } as any)
+const UeberUnsRoute = UeberUnsRouteImport.update({
+  id: '/ueber-uns',
+  path: '/ueber-uns',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/barrierefreiheit': typeof BarrierefreiheitRoute
   '/datenschutz': typeof DatenschutzRoute
   '/ergebnis': typeof ErgebnisRoute
   '/impressum': typeof ImpressumRoute
+  '/ueber-uns': typeof UeberUnsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/barrierefreiheit': typeof BarrierefreiheitRoute
   '/datenschutz': typeof DatenschutzRoute
   '/ergebnis': typeof ErgebnisRoute
   '/impressum': typeof ImpressumRoute
+  '/ueber-uns': typeof UeberUnsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/barrierefreiheit': typeof BarrierefreiheitRoute
   '/datenschutz': typeof DatenschutzRoute
   '/ergebnis': typeof ErgebnisRoute
   '/impressum': typeof ImpressumRoute
+  '/ueber-uns': typeof UeberUnsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/datenschutz' | '/ergebnis' | '/impressum'
+  fullPaths:
+    | '/'
+    | '/barrierefreiheit'
+    | '/datenschutz'
+    | '/ergebnis'
+    | '/impressum'
+    | '/ueber-uns'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/datenschutz' | '/ergebnis' | '/impressum'
-  id: '__root__' | '/' | '/datenschutz' | '/ergebnis' | '/impressum'
+  to:
+    | '/'
+    | '/barrierefreiheit'
+    | '/datenschutz'
+    | '/ergebnis'
+    | '/impressum'
+    | '/ueber-uns'
+  id:
+    | '__root__'
+    | '/'
+    | '/barrierefreiheit'
+    | '/datenschutz'
+    | '/ergebnis'
+    | '/impressum'
+    | '/ueber-uns'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BarrierefreiheitRoute: typeof BarrierefreiheitRoute
   DatenschutzRoute: typeof DatenschutzRoute
   ErgebnisRoute: typeof ErgebnisRoute
   ImpressumRoute: typeof ImpressumRoute
+  UeberUnsRoute: typeof UeberUnsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -76,6 +115,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/barrierefreiheit': {
+      id: '/barrierefreiheit'
+      path: '/barrierefreiheit'
+      fullPath: '/barrierefreiheit'
+      preLoaderRoute: typeof BarrierefreiheitRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/datenschutz': {
@@ -99,14 +145,23 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ImpressumRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ueber-uns': {
+      id: '/ueber-uns'
+      path: '/ueber-uns'
+      fullPath: '/ueber-uns'
+      preLoaderRoute: typeof UeberUnsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BarrierefreiheitRoute: BarrierefreiheitRoute,
   DatenschutzRoute: DatenschutzRoute,
   ErgebnisRoute: ErgebnisRoute,
   ImpressumRoute: ImpressumRoute,
+  UeberUnsRoute: UeberUnsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

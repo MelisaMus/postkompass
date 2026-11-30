@@ -1,4 +1,6 @@
 # Brief verstehen
+- [x] Neue Startseite für Handy und Desktop gestalten und prüfen.
+- [ ] Übrige Seiten, vierstufige Anzeige und gemeinsame Metadaten vereinheitlichen — wartet auf Freigabe der Startseitengestaltung.
 - [x] Lokale OCR mit selbst ausgelieferten Dateien und umschaltbarem Textweg ergänzen.
 - [x] Erkannten Text prüfen, persönliche Daten vorschlagen und Einwilligung vor bildfreiem Versand verlangen.
 - [x] Datenschutz und README ergänzen; 118 Tests und Browserablauf mit zwei erfundenen Seiten geprüft.
