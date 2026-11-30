@@ -48,6 +48,14 @@ Für die Analyse werden Brieftext und lokal vorbereitete Bilder vorübergehend a
 
 Vor dem Senden öffnet sich eine Prüfansicht. Dort werden Namen, Anschrift, Aktenzeichen und Unterschriften mit einem Rechteck überdeckt; die Schwärzung wird als undurchsichtige Fläche dauerhaft in neue Bildpixel geschrieben. Originale, PDF-Textebenen und unprüfte Seiten werden nicht versendet – nur die geschwärzten Bilder und ein von Hand bereinigter Text. Eingefügter Text muss in dieser Ansicht von Hand gelöscht werden.
 
+### Texterkennung im Browser
+
+Ein zweiter Analyseweg erkennt Text mit Tesseract.js und deutschem Sprachmodell direkt auf dem Gerät. In `src/config/analysis.ts` bestimmt `analysisInput` den Weg (`"image"` als Standard, alternativ `"text"`); in der Entwicklung gibt es zusätzlich einen Umschalter. Worker, WASM-Kerne und Sprachdaten liegen unter `public/ocr/` und werden ausschließlich von derselben App geladen. Keine CDN-Aufrufe und keine Speicherung in IndexedDB: `cacheMethod: "none"`. Normale Browser-Caches können die öffentlichen Programm- und Sprachdateien enthalten, aber keine Briefdaten.
+
+Erst werden alle Bilder geschwärzt und geprüft. Danach läuft die Erkennung seitenweise im Web Worker, nach Graustufen-, Kontrast- und Schärfevorverarbeitung. In „Erkannten Text prüfen“ stehen geschwärzte Bilder neben bearbeitbarem Text. Gelbe Stellen haben niedrige Erkennungssicherheit; Seiten unter 70 % zeigen eine Warnung. Der Schwellwert ist konfigurierbar. Persönliche Angaben werden anhand erweiterbarer Muster lokal als rote Vorschläge markiert und können einzeln oder gemeinsam ersetzt werden. Die Erkennung ist nicht vollständig und garantiert keine Anonymität; insbesondere Behörden- und Empfängerangaben müssen im Kontext geprüft werden.
+
+Jeder Text muss bestätigt werden, danach folgt die bisherige Einwilligung. Nur dieser Text mit Seitentrennern geht an die KI, keine Bilder. Änderungen erfordern eine neue Textprüfung und Zustimmung. Schema, Übersetzung und Fristberechnung bleiben gleich; Fristzitate werden gegen den gesendeten Text geprüft. Ein Abbruch oder Neuladen verwirft den flüchtigen Zustand.
+
 ### Dienstleister und Datenschutzerklärung
 
 Die App läuft bei Lovable (Auftragsverarbeiter); Unterauftragnehmer sind unter anderem Cloudflare (Server-Laufzeit) und OpenAI (KI-Modell). Die Schrift DM Sans wird mit der App ausgeliefert, es werden keine Daten an Google Fonts übertragen. Die Besucherstatistik von Lovable arbeitet ohne Cookies.
@@ -155,6 +163,11 @@ Ein lokaler Entwicklungsserver verwendet nicht exakt dieselbe Laufzeit wie die v
 | `src/routes/datenschutz.tsx` | Datenschutzerklärung |
 | `src/components/letter-session.tsx` | Flüchtiger Sitzungszustand ohne Persistenz |
 | `src/components/letter-redactor.tsx` | Prüf- und Schwärzenansicht vor dem Senden |
+| `src/components/ocr-text-review.tsx` | Seitenweise Textprüfung, lokale Ersetzungsvorschläge und Einwilligung |
+| `src/lib/ocr-letter.ts` | Lokale Vorverarbeitung und OCR im Web Worker |
+| `src/lib/pii.ts` / `src/config/pii-patterns.ts` | Erweiterbare Muster für persönliche Angaben |
+| `src/lib/analysis-input.ts` | Bildfreier Textversand und Seitentrenner |
+| `public/ocr/` | Selbst ausgelieferte Worker-, WASM- und deutsche Sprachdateien |
 | `src/config/languages.ts` | Unterstützte Sprachen und Vorlesecodes |
 | `src/config/analysis.ts` | KI-Modell, Bekanntgabeparameter und technische Anfragegrenzen |
 | `src/config/urgent-advice.ts` | Dringlichkeitsgrenze und geprüfte Hinweistexte |

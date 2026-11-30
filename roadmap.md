@@ -1,4 +1,7 @@
 # Brief verstehen
+- [x] Lokale OCR mit selbst ausgelieferten Dateien und umschaltbarem Textweg ergänzen.
+- [x] Erkannten Text prüfen, persönliche Daten vorschlagen und Einwilligung vor bildfreiem Versand verlangen.
+- [x] Datenschutz und README ergänzen; 118 Tests und Browserablauf mit zwei erfundenen Seiten geprüft.
 - [x] Beratungsstellen-Datei durch den Anhang mit zehn Einträgen ersetzen; Telefon-, E-Mail- und Kartenlinks im Briefablauf prüfen.
 - [x] E-Mail-Links, kleine Hinweise und internationale Telefonlinks ergänzen und mit Testkontakten prüfen.
 - [x] Dringend-Grund und übersetzbaren Hinweis ergänzen; Aktivierung und Datumskorrektur testen.

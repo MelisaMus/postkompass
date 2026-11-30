@@ -7,9 +7,10 @@ import { languages } from "@/config/languages";
 export type LetterResponse = { ok: true; letter: Letter } | { ok: false; message: string };
 const languageSchema = z.string().refine((code) => languages.some((language) => language.code === code));
 const inputSchema = z.object({
+  inputMode: z.enum(["image", "text"]).default("image"),
   pages: z.array(z.string().regex(/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/).max(requestConfig.maxEncodedCharacters)).max(requestConfig.maxPages),
   text: z.string().max(requestConfig.maxTextCharacters), arrivalDate: isoDate, today: isoDate,
-}).refine((value) => value.pages.length > 0 || value.text.trim().length > 0).refine((value) => value.pages.reduce((total, page) => total + page.length, 0) <= requestConfig.maxEncodedCharacters);
+}).refine((value) => value.pages.length > 0 || value.text.trim().length > 0).refine((value) => value.pages.reduce((total, page) => total + page.length, 0) <= requestConfig.maxEncodedCharacters).refine((value) => value.inputMode !== "text" || (value.pages.length === 0 && value.text.trim().length > 0));
 
 export const analyzeLetter = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => inputSchema.safeParse(input))

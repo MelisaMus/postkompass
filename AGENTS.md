@@ -40,3 +40,4 @@ use the editor.
 - Derive urgent advice from a shared pure function and configured text/contact data; translate its prepared text with the letter so corrected deadlines and exports stay consistent without another AI request.
 - Require local review before analysis; flatten redactions into fresh image pixels and send only reviewed images and edited text, never original files or PDF text layers, so covered content cannot reach the AI.
 - Keep per-letter consent only in the review dialog's React state and use centrally prepared translations plus a print-only portal; this prevents pre-consent AI calls and persistence of consent or letter contents.
+- Run OCR lazily in a browser worker on flattened reviewed images with same-origin worker/core/language assets and cacheMethod none; text mode requires renewed text review and consent and rejects image payloads to prevent document leakage.

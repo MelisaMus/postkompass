@@ -5,13 +5,15 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { allReviewed, paintRedactions, redactPage, redactionBetween, type Point, type Redaction } from "@/lib/redact-letter";
-import { requestConfig } from "@/config/analysis";
+import { requestConfig, type AnalysisInput } from "@/config/analysis";
 import { LetterConsent, type ConsentOwner } from "./letter-consent";
 import type { LanguageCode } from "@/config/languages";
+import { OcrTextReview } from "./ocr-text-review";
+import type { OcrPage, OcrProgress } from "@/lib/ocr-letter";
 
-type Props = { pages: string[]; text: string; language?: LanguageCode | "de"; onCancel: () => void; onSend: (pages: string[], text: string) => Promise<void> };
+type Props = { pages: string[]; text: string; language?: LanguageCode | "de"; inputMode?: AnalysisInput; onCancel: () => void; onSend: (pages: string[], text: string) => Promise<void> };
 
-export function LetterRedactor({ pages, text, language = "ro", onCancel, onSend }: Props) {
+export function LetterRedactor({ pages, text, language = "ro", inputMode = "image", onCancel, onSend }: Props) {
   const [pageIndex, setPageIndex] = useState(0);
   const [masks, setMasks] = useState<Record<number, Redaction[]>>({});
   const [reviewed, setReviewed] = useState<number[]>([]);
@@ -29,6 +31,10 @@ export function LetterRedactor({ pages, text, language = "ro", onCancel, onSend 
   const bitmap = useRef<ImageBitmap | null>(null);
   const start = useRef<Point | null>(null);
   const sending = useRef(false);
+  const [ocrPages, setOcrPages] = useState<OcrPage[] | null>(null);
+  const [ocrProgress, setOcrProgress] = useState<OcrProgress | null>(null);
+  const ocrAbort = useRef<AbortController | null>(null);
+  useEffect(() => () => { ocrAbort.current?.abort(); }, []);
   const source = pages[pageIndex];
   const onText = !source;
   const currentMasks = masks[pageIndex];
@@ -95,6 +101,25 @@ export function LetterRedactor({ pages, text, language = "ro", onCancel, onSend 
     } finally { sending.current = false; setBusy(false); }
   }
 
+  async function readText() {
+    if (!reviewComplete || sending.current || start.current) return;
+    sending.current = true; setBusy(true); setError(""); setOwner(""); setAccepted(false);
+    const controller = new AbortController(); ocrAbort.current = controller;
+    try {
+      const sanitized: string[] = [];
+      for (const [index, page] of pages.entries()) sanitized.push(await redactPage(page, masks[index] ?? []));
+      const { recognizeReviewedPages } = await import("@/lib/ocr-letter");
+      const result = sanitized.length ? await recognizeReviewedPages(sanitized, setOcrProgress, controller.signal) : [];
+      if (!controller.signal.aborted) setOcrPages(result);
+    } catch (failure) {
+      if (!controller.signal.aborted) setError(failure instanceof Error ? failure.message : "Die Texterkennung konnte nicht abgeschlossen werden.");
+    } finally {
+      if (!controller.signal.aborted) { sending.current = false; setBusy(false); setOcrProgress(null); }
+    }
+  }
+
+  if (ocrPages) return <OcrTextReview pages={ocrPages} extraText={cleanText} language={language} onCancel={onCancel} onBack={() => { setOcrPages(null); setOwner(""); setAccepted(false); }} onSend={onSend}/>;
+
   return <Dialog open onOpenChange={(open) => { if (!open && !busy) onCancel(); }}>
     <DialogContent className="redactor-dialog" onInteractOutside={(event) => event.preventDefault()} onEscapeKeyDown={(event) => { if (busy) event.preventDefault(); }}>
       <header className="redactor-header">
@@ -129,18 +154,19 @@ export function LetterRedactor({ pages, text, language = "ro", onCancel, onSend 
             <Button className="mt-2" variant="soft" disabled={!ready || busy || numeric.width <= 0 || numeric.height <= 0} onClick={() => updateMasks([...(currentMasks ?? []), redactionBetween({ x: numeric.x / 100, y: numeric.y / 100 }, { x: (numeric.x + numeric.width) / 100, y: (numeric.y + numeric.height) / 100 })])}>Bereich schwärzen</Button>
           </details>
         </>}
-        {reviewComplete && !sent && <LetterConsent owner={owner} accepted={accepted} disabled={busy} language={language} onOwnerChange={(next) => { setOwner(next); setAccepted(false); }} onAcceptedChange={setAccepted}/>}
+        {reviewComplete && inputMode === "image" && !sent && <LetterConsent owner={owner} accepted={accepted} disabled={busy} language={language} onOwnerChange={(next) => { setOwner(next); setAccepted(false); }} onAcceptedChange={setAccepted}/>}
         {error && <p role="alert" className="mt-3 text-destructive">{error}</p>}
       </div>
       <footer className="redactor-footer">
         <div className="flex flex-wrap items-center gap-2">
-          <Button variant="outline" disabled={busy} onClick={onCancel}>Abbrechen</Button>
+          <Button variant="outline" disabled={busy && inputMode === "image"} onClick={() => { ocrAbort.current?.abort(); onCancel(); }}>Abbrechen</Button>
           <Button variant="soft" disabled={busy || (!onText && !ready)} onClick={markReviewed}><Check/>{onText ? "Text geprüft" : "Seite geprüft"}</Button>
           <span className="text-sm text-muted-foreground" aria-live="polite">{reviewed.length} / {pages.length} Seiten geprüft{text.trim() ? ` · Text ${textReviewed ? "geprüft" : "offen"}` : ""}</span>
         </div>
         {!reviewComplete && !busy && <p className="redactor-review-hint">{onText ? "Bitte erst den Text prüfen – dann kannst du senden." : "Bitte erst jede Seite prüfen – dann kannst du senden."}</p>}
-        {reviewComplete && !canSend && !busy && !sent && <p className="redactor-review-hint">Bitte auswählen, wessen Brief das ist, und die Einwilligung bestätigen.</p>}
-        <Button variant="action" size="touch" className="w-full" disabled={!canSend || busy} onClick={() => { void send(); }}>{busy ? <LoaderCircle className="animate-spin"/> : <ShieldCheck/>}{busy ? "Brief wird verarbeitet …" : "An die KI senden"}</Button>
+        {reviewComplete && inputMode === "image" && !canSend && !busy && !sent && <p className="redactor-review-hint">Bitte auswählen, wessen Brief das ist, und die Einwilligung bestätigen.</p>}
+        {ocrProgress && <div role="status"><p>Seite {ocrProgress.page} von {ocrProgress.total} wird gelesen …</p><progress className="ocr-progress" max={1} value={ocrProgress.progress} aria-label="Fortschritt der Texterkennung"/></div>}
+        {inputMode === "text" ? <Button variant="action" size="touch" className="w-full" disabled={!reviewComplete || busy} onClick={() => { void readText(); }}>{busy ? <LoaderCircle className="animate-spin"/> : <ShieldCheck/>}{busy ? "Text wird auf deinem Gerät erkannt …" : "Text auf dem Gerät erkennen"}</Button> : <Button variant="action" size="touch" className="w-full" disabled={!canSend || busy} onClick={() => { void send(); }}>{busy ? <LoaderCircle className="animate-spin"/> : <ShieldCheck/>}{busy ? "Brief wird verarbeitet …" : "An die KI senden"}</Button>}
       </footer>
     </DialogContent>
   </Dialog>;

@@ -13,7 +13,8 @@ import { localDateInput } from "@/lib/deadlines";
 import { analyzeLetter } from "@/lib/analyze-letter.functions";
 import { useLetterSession } from "@/components/letter-session";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { requestConfig } from "@/config/analysis";
+import { analysisInput, requestConfig, type AnalysisInput } from "@/config/analysis";
+import { reviewedAnalysisInput } from "@/lib/analysis-input";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
@@ -55,6 +56,7 @@ function Index() {
   const [error, setError] = useState("");
   const [dragging, setDragging] = useState(false);
   const [prepared, setPrepared] = useState<{ pages: string[]; text: string } | null>(null);
+  const [inputMode, setInputMode] = useState<AnalysisInput>(analysisInput);
   useEffect(() => { setArrival(localDateInput(new Date())); setSession(null); }, [setSession]);
 
   async function submit() {
@@ -72,7 +74,7 @@ function Index() {
 
   async function sendReviewed(pages: string[], cleanText: string) {
     const today = localDateInput(new Date());
-    const response = await analyze({ data: { pages, text: cleanText, arrivalDate: arrival, today } });
+    const response = await analyze({ data: { ...reviewedAnalysisInput(inputMode, pages, cleanText), arrivalDate: arrival, today } });
     if (!response.ok) throw new Error(response.message);
     setText(""); setFiles([]);
     setSession({ letter: response.letter, arrivalDate: arrival, today });
@@ -104,6 +106,7 @@ function Index() {
       </div>
       <div className="upload-layout">
         <section className="upload-tool" aria-label="Brief hinzufügen">
+          {import.meta.env.DEV && <fieldset className="ocr-mode mb-4"><legend className="field-label">Eingabeweg (Entwicklung)</legend><div className="flex flex-wrap gap-2">{(["image", "text"] as const).map((mode) => <Button key={mode} variant={inputMode === mode ? "soft" : "outline"} aria-pressed={inputMode === mode} disabled={busy || !!prepared} onClick={() => setInputMode(mode)}>{mode === "image" ? <Camera/> : <Type/>}{mode === "image" ? "Bild" : "Text (OCR)"}</Button>)}</div></fieldset>}
           <div className="privacy-notice"><ShieldCheck size={21}/><div><strong>Persönliche Daten schützen</strong>Namen, Adressen und Aktenzeichen wenn möglich abdecken. Vor dem Senden kannst du den Brief hier schwärzen.</div></div>
           <div className={`drop-zone ${dragging ? "dragging" : ""}`} onDragOver={(event) => { event.preventDefault(); setDragging(true); }} onDragLeave={() => setDragging(false)} onDrop={(event) => { event.preventDefault(); setDragging(false); addFiles(event.dataTransfer.files); }}>
             <div className="document-art" aria-hidden="true"><span className="art-circle"/><span className="art-paper"><Mail/><i/><i/><i/></span><span className="art-check"><Check size={17}/></span></div>
@@ -140,6 +143,6 @@ function Index() {
       </div>
       <div className="trust-line"><span><LockKeyhole size={14}/> Wir speichern deine Briefe nicht</span><span><FileCheck2 size={14}/> Kein Konto nötig</span><span><MessageCircle size={14}/> {languages.length} Zielsprachen</span></div>
     </main>
-    {prepared && <LetterRedactor pages={prepared.pages} text={prepared.text} language={translate ? language : "de"} onCancel={() => setPrepared(null)} onSend={sendReviewed}/>}
+    {prepared && <LetterRedactor pages={prepared.pages} text={prepared.text} inputMode={inputMode} language={translate ? language : "de"} onCancel={() => setPrepared(null)} onSend={sendReviewed}/>}
   </BriefShell>;
 }
