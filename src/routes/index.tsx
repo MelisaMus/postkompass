@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
-import { ArrowRight, ArrowUp, ArrowDown, CalendarDays, Camera, FileText, LoaderCircle, LockKeyhole, ShieldCheck, Type, Upload, X } from "lucide-react";
+import { ArrowRight, ArrowUp, ArrowDown, CalendarDays, Camera, FileText, LoaderCircle, LockKeyhole, ShieldCheck, Languages, UserX, DatabaseZap, Info, Type, Upload, X } from "lucide-react";
 import { toast } from "sonner";
 import { StartShell } from "@/components/start-shell";
 import { LetterRedactor } from "@/components/letter-redactor";
@@ -121,6 +121,7 @@ function Index() {
           <input ref={cameraRef} type="file" accept="image/*" capture="environment" hidden aria-label="Brief mit Kamera fotografieren" onChange={(event) => { if (event.target.files) addFiles(event.target.files); event.target.value = ""; }}/>
           <input ref={uploadRef} type="file" accept="image/*,application/pdf" multiple hidden aria-label="Bilder oder PDF auswählen" onChange={(event) => { if (event.target.files) addFiles(event.target.files); event.target.value = ""; }}/>
           <div className="home-text-toggle"><span className="home-desktop">oder Datei hierher ziehen ·</span><Button variant="link" onClick={() => setTextOpen(!textOpen)} aria-expanded={textOpen} aria-controls="letter-text"><Type size={16} aria-hidden="true"/>{textOpen ? "Textfeld schließen" : "Lieber Text einfügen"}</Button></div>
+          <p className="home-disclaimer"><Info size={16} aria-hidden="true"/>Postkompass gibt Orientierung, keine Rechtsberatung.</p>
           {textOpen && <div className="home-text-entry" id="letter-text"><label className="field-label" htmlFor="text">Text aus dem Brief</label><Textarea disabled={busy} maxLength={requestConfig.maxTextCharacters} id="text" value={text} onChange={(event) => setText(event.target.value)} placeholder="Den Text des Briefes hier einfügen …"/></div>}
           {files.length > 0 && <div className="file-list" aria-live="polite">{files.map(({ id, file }, index) => <div className="file-row" key={id}><FilePreview file={file}/><div className="file-info"><strong>{index + 1}. {file.name}</strong><span>{Math.max(1, Math.round(file.size / 1024))} KB</span></div><div className="flex flex-wrap justify-end"><Button disabled={busy || index === 0} variant="ghost" size="icon" title="Nach oben" aria-label={`${file.name} nach oben`} onClick={() => reorder(id, -1)}><ArrowUp/></Button><Button disabled={busy || index === files.length - 1} variant="ghost" size="icon" title="Nach unten" aria-label={`${file.name} nach unten`} onClick={() => reorder(id, 1)}><ArrowDown/></Button><Button disabled={busy} variant="ghost" size="icon" title="Datei entfernen" aria-label={`${file.name} entfernen`} onClick={() => setFiles((previous) => previous.filter((item) => item.id !== id))}><X/></Button></div></div>)}</div>}
           {hasLetter && <Button disabled={busy} variant="action" size="touch" className="home-review-button" onClick={() => { void submit(); }}>{busy ? <LoaderCircle className="animate-spin"/> : <ShieldCheck/>}{busy ? "Brief wird vorbereitet …" : "Brief prüfen und schwärzen"}</Button>}
@@ -138,7 +139,7 @@ function Index() {
             ["Einwilligen", "Erst nach deinem Ja wird gesendet."],
             ["Verstehen", "Was wichtig ist, was zu tun ist – und bis wann."],
           ].map(([title, description], index) => <li key={title}><span className="home-step-number" aria-hidden="true">{index + 1}</span><div><h3>{title}</h3><p>{description}</p></div></li>)}</ol>
-          <p className="home-trust">Keine Speicherung <span aria-hidden="true">·</span> Kein Konto <span aria-hidden="true">·</span> {languages.length} Sprachen</p>
+          <ul className="home-trust"><li><DatabaseZap size={18} aria-hidden="true"/>Keine Speicherung</li><li><UserX size={18} aria-hidden="true"/>Kein Konto</li><li><Languages size={18} aria-hidden="true"/>{languages.length} Sprachen</li></ul>
         </div>
       </section>
       <section className="home-origin" aria-labelledby="origin-title">

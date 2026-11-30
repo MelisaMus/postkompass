@@ -574,8 +574,12 @@ button, input, textarea { font: inherit; }
 .home-step-number { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--secondary); color: var(--primary); font-size: 20px; font-weight: 700; }
 .home-how-steps h3 { font-size: 18px; line-height: 1.4; margin-top: 16px; }
 .home-how-steps p { font-size: 17px; line-height: 1.5; margin-top: 8px; color: var(--home-copy); }
-.home-trust { margin-top: 32px; text-align: center; font-size: 16px; color: var(--muted-foreground); }
-.home-trust span { padding: 0 12px; }
+.home-trust { margin-top: 32px; display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 24px; font-size: 16px; font-weight: 600; color: var(--foreground); list-style: none; padding: 0; }
+.home-trust li { display: inline-flex; align-items: center; gap: 8px; }
+.home-trust svg { color: var(--primary); flex-shrink: 0; }
+.home-beta { display: inline-block; margin-left: 8px; padding: 2px 8px; border: 1px solid var(--primary); border-radius: 999px; font-family: var(--home-font-body, inherit); font-style: normal; font-size: 12px; font-weight: 700; line-height: 1.4; vertical-align: middle; color: var(--primary); }
+.home-disclaimer { display: flex; justify-content: center; align-items: center; gap: 6px; margin-top: 12px; font-size: 14px; color: var(--foreground); text-align: center; }
+.home-disclaimer svg { color: var(--primary); flex-shrink: 0; }
 .home-origin { border-top: 1px solid var(--home-divider); }
 .home-origin .home-section-inner { display: grid; grid-template-columns: 1fr 1.8fr; gap: 64px; }
 .home-origin p { font-size: 20px; line-height: 1.6; color: var(--home-copy); }
@@ -628,7 +632,8 @@ button, input, textarea { font: inherit; }
   .home-how-steps h3 { margin-top: 0; font-size: 19px; }
   .home-how-steps p { margin-top: 4px; }
   .home-trust { font-size: 15px; }
-  .home-trust span { padding: 0 6px; }
+  .home-trust { gap: 8px 16px; }
+  .home-beta { font-size: 10px; padding: 1px 6px; margin-left: 6px; }
   .home-origin .home-section-inner { display: block; }
   .home-origin p { font-size: 18px; margin-top: 16px; }
   .home-origin-signature { gap: 12px; }

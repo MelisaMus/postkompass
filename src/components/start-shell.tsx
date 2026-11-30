@@ -11,7 +11,7 @@ export function StartShell({ children }: { children: ReactNode }) {
       <div className="home-header-inner">
         <Link to="/" className="home-brand" aria-label="Postkompass – Startseite">
           <Compass aria-hidden="true" strokeWidth={1.8}/>
-          <span><strong>Postkompass</strong><span>Orientierung bei Behördenpost</span></span>
+          <span><strong>Postkompass<em className="home-beta">Testphase</em></strong><span>Orientierung bei Behördenpost</span></span>
         </Link>
         <nav aria-label="Hauptnavigation" className="home-navigation">
           <Link to="/" hash="so-funktionierts"><span className="home-mobile">So geht’s</span><span className="home-desktop">So funktioniert’s</span></Link>
