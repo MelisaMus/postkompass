@@ -1,0 +1,248 @@
+{
+  "hinweis": "Erfundene Testbriefe für den Modellvergleich von Postkompass. Alle Namen, Behörden, Adressen und Aktenzeichen sind frei erfunden. Keine echten Daten.",
+  "version": "2026-11-30",
+  "regel": "Bekanntgabe = Briefdatum + 4 Tage; bei 'ab Zugang/Zustellung' gilt das Ankunftsdatum. Fristende an Wochenende oder bundesweitem Feiertag -> nächster Werktag. Empfehlung = 7 Tage vor Fristende, frühestens 'sofort'.",
+  "briefe": [
+    {
+      "nr": 1,
+      "titel": "Jobcenter: Aufforderung zur Mitwirkung",
+      "briefdatum": "2026-12-01",
+      "ankunftsdatum": "2026-12-03",
+      "seiten": [
+        "Jobcenter Musterstadt · Am Rathausplatz 4 · 79000 Musterstadt\n\nFrau Elena Popescu\nLindenweg 12\n79000 Musterstadt\n\nMusterstadt, 01.12.2026\nBG-Nummer: 79901//0045678 · Ihr Zeichen: 512-Pop\n\nAufforderung zur Mitwirkung\n\nSehr geehrte Frau Popescu,\n\nzur Prüfung Ihres Weiterbewilligungsantrags vom 10.11.2026 auf Leistungen nach dem SGB II benötigen wir folgende Unterlagen:\n\n- Kontoauszüge aller Konten der letzten drei Monate\n- Ihren aktuellen Mietvertrag\n- die Nebenkostenabrechnung 2025\n\nBitte reichen Sie die Unterlagen bis zum 21.12.2026 ein. Sie können sie per Post senden, in unserem Eingangsbereich abgeben oder über jobcenter.digital hochladen.\n\nNach § 60 SGB I sind Sie verpflichtet, alle Tatsachen anzugeben, die für die Leistung erheblich sind. Kommen Sie dieser Pflicht nicht nach, können die Leistungen nach § 66 SGB I bis zur Nachholung der Mitwirkung ganz oder teilweise versagt werden.\n\nMit freundlichen Grüßen\nIm Auftrag\nS. Brandt"
+      ],
+      "erwartet": {
+        "fristen": [{ "datum": "2026-12-21", "art": "fest" }],
+        "empfehlung": "2026-12-14",
+        "termine": [],
+        "dringend": false,
+        "zitat_enthaelt": ["bis zum 21.12.2026"],
+        "aufgaben_stichworte": ["Kontoauszüge", "Mietvertrag", "Nebenkostenabrechnung"],
+        "warnungen_stichworte": ["versagt"],
+        "rechtsbehelf": false
+      }
+    },
+    {
+      "nr": 2,
+      "titel": "Jobcenter: Bewilligungsbescheid",
+      "briefdatum": "2026-11-30",
+      "ankunftsdatum": "2026-12-03",
+      "seiten": [
+        "Jobcenter Musterstadt · Am Rathausplatz 4 · 79000 Musterstadt\n\nHerrn Dragan Nikolić\nBahnhofstraße 8\n79000 Musterstadt\n\nMusterstadt, 30.11.2026\nBG-Nummer: 79901//0098123\n\nBescheid über die Bewilligung von Bürgergeld\n\nSehr geehrter Herr Nikolić,\n\nauf Ihren Antrag vom 02.11.2026 werden Ihnen und den Mitgliedern Ihrer Bedarfsgemeinschaft Leistungen zur Sicherung des Lebensunterhalts für die Zeit vom 01.01.2027 bis 31.12.2027 bewilligt. Der monatliche Gesamtbetrag beträgt 1.842,60 €. Die Berechnung finden Sie in der Anlage.\n\nBitte teilen Sie uns jede Änderung Ihrer Verhältnisse sofort mit, insbesondere eine Arbeitsaufnahme, einen Umzug oder eine Änderung der Miete.\n\nRechtsbehelfsbelehrung: Gegen diesen Bescheid können Sie innerhalb eines Monats nach Bekanntgabe Widerspruch erheben. Der Widerspruch ist schriftlich, elektronisch oder zur Niederschrift beim Jobcenter Musterstadt, Am Rathausplatz 4, 79000 Musterstadt einzulegen.\n\nMit freundlichen Grüßen\nIm Auftrag\nK. Yilmaz"
+      ],
+      "erwartet": {
+        "fristen": [{ "datum": "2027-01-04", "art": "1 Monat nach Bekanntgabe (Bekanntgabe 04.12.2026)" }],
+        "empfehlung": "2026-12-28",
+        "termine": [],
+        "dringend": false,
+        "zitat_enthaelt": ["innerhalb eines Monats nach Bekanntgabe"],
+        "aufgaben_stichworte": ["Änderung", "sofort"],
+        "warnungen_stichworte": [],
+        "rechtsbehelf": true
+      }
+    },
+    {
+      "nr": 3,
+      "titel": "Familienkasse: Schulbescheinigung",
+      "briefdatum": "2026-12-03",
+      "ankunftsdatum": "2026-12-05",
+      "seiten": [
+        "Familienkasse Musterregion · Postfach 1234 · 79001 Musterstadt\n\nFrau Valentina Georgieva\nAm Grünhof 3\n79000 Musterstadt\n\nMusterstadt, 03.12.2026\nKindergeld-Nr.: 123FK456789\n\nKindergeld für Ihr Kind Ivan, geboren am 14.05.2009 – Nachweis der Schulausbildung\n\nSehr geehrte Frau Georgieva,\n\nIhr Kind vollendet im Mai 2027 das 18. Lebensjahr. Für die weitere Zahlung des Kindergeldes benötigen wir eine aktuelle Schulbescheinigung für das Schuljahr 2026/2027.\n\nBitte senden Sie uns die Bescheinigung innerhalb von vier Wochen nach dem Datum dieses Schreibens zu. Geben Sie dabei immer Ihre Kindergeldnummer an.\n\nWenn der Nachweis nicht rechtzeitig vorliegt, müssen wir die Kindergeldfestsetzung ab Juni 2027 aufheben. Bereits gezahltes Kindergeld müssten Sie dann gegebenenfalls zurückzahlen.\n\nMit freundlichen Grüßen\nIhre Familienkasse"
+      ],
+      "erwartet": {
+        "fristen": [{ "datum": "2026-12-31", "art": "4 Wochen ab Briefdatum" }],
+        "empfehlung": "2026-12-24",
+        "termine": [],
+        "dringend": false,
+        "zitat_enthaelt": ["innerhalb von vier Wochen"],
+        "aufgaben_stichworte": ["Schulbescheinigung", "Kindergeldnummer"],
+        "warnungen_stichworte": ["aufheben", "zurückzahlen"],
+        "rechtsbehelf": false
+      }
+    },
+    {
+      "nr": 4,
+      "titel": "Ausländerbehörde: Einladung zur Vorsprache",
+      "briefdatum": "2026-12-07",
+      "ankunftsdatum": "2026-12-09",
+      "seiten": [
+        "Stadt Musterstadt – Amt für Migration und Integration · Schlossgasse 2 · 79000 Musterstadt\n\nHerrn Arben Krasniqi\nTalstraße 41\n79000 Musterstadt\n\nMusterstadt, 07.12.2026\nAktenzeichen: 32.1-AK-2023/1187\n\nVerlängerung Ihrer Aufenthaltserlaubnis – Terminvereinbarung\n\nSehr geehrter Herr Krasniqi,\n\nIhre Aufenthaltserlaubnis ist bis zum 31.01.2027 gültig. Für die Verlängerung haben wir für Sie folgenden Termin reserviert:\n\nDienstag, 12.01.2027, 09:30 Uhr, Schlossgasse 2, Zimmer 2.14\n\nBitte bringen Sie mit:\n\n- Ihren gültigen Reisepass\n- ein aktuelles biometrisches Passfoto\n- Ihren Mietvertrag\n- Ihre Einkommensnachweise der letzten drei Monate\n\nDie Gebühr können Sie vor Ort mit Karte bezahlen. Wenn Sie den Termin nicht wahrnehmen können, sagen Sie ihn bitte spätestens drei Werktage vorher ab und vereinbaren einen neuen Termin.\n\nMit freundlichen Grüßen\nIm Auftrag\nM. Weiß"
+      ],
+      "erwartet": {
+        "fristen": [],
+        "empfehlung": null,
+        "termine": [{ "datum": "2027-01-12", "uhrzeit": "09:30", "ort": "Schlossgasse 2, Zimmer 2.14" }],
+        "dringend": false,
+        "zitat_enthaelt": ["12.01.2027"],
+        "aufgaben_stichworte": ["Reisepass", "Passfoto", "Mietvertrag", "Einkommensnachweise"],
+        "warnungen_stichworte": ["31.01.2027"],
+        "rechtsbehelf": false,
+        "besonderheit": "Gegenprobe: Aufenthaltsthema, aber kein Grund für den Dringend-Hinweis."
+      }
+    },
+    {
+      "nr": 5,
+      "titel": "Ausländerbehörde: Anhörung vor Ablehnung",
+      "briefdatum": "2026-12-04",
+      "ankunftsdatum": "2026-12-07",
+      "seiten": [
+        "Stadt Musterstadt – Amt für Migration und Integration · Schlossgasse 2 · 79000 Musterstadt\n\nFrau Sabina Ahmeti\nRosenstraße 17\n79000 Musterstadt\n\nMusterstadt, 04.12.2026\nAktenzeichen: 32.1-SA-2021/0442\n\nAnhörung nach § 28 Verwaltungsverfahrensgesetz\n\nSehr geehrte Frau Ahmeti,\n\nwir beabsichtigen, Ihren Antrag vom 15.09.2026 auf Verlängerung Ihrer Aufenthaltserlaubnis abzulehnen. Nach unseren Unterlagen ist Ihr Lebensunterhalt nicht gesichert, und der Nachweis über ausreichenden Wohnraum fehlt.\n\nIm Fall der Ablehnung wären Sie zur Ausreise aus der Bundesrepublik Deutschland verpflichtet. Kommen Sie der Ausreisepflicht nicht freiwillig nach, kann die Abschiebung angedroht werden.\n\nSie haben Gelegenheit, sich innerhalb von zwei Wochen nach Zugang dieses Schreibens schriftlich zu äußern und weitere Unterlagen vorzulegen, insbesondere einen aktuellen Arbeitsvertrag und eine Wohnungsgeberbestätigung. Geht keine Stellungnahme ein, entscheiden wir nach Aktenlage.\n\nMit freundlichen Grüßen\nIm Auftrag\nM. Weiß"
+      ],
+      "erwartet": {
+        "fristen": [{ "datum": "2026-12-21", "art": "2 Wochen ab Zugang (Ankunft 07.12.2026)" }],
+        "empfehlung": "2026-12-14",
+        "termine": [],
+        "dringend": true,
+        "dringend_grund": "Ausreise",
+        "zitat_enthaelt": ["innerhalb von zwei Wochen nach Zugang"],
+        "aufgaben_stichworte": ["Stellungnahme", "Arbeitsvertrag", "Wohnungsgeberbestätigung"],
+        "warnungen_stichworte": ["Ablehnung", "Ausreise", "Abschiebung"],
+        "rechtsbehelf": false
+      }
+    },
+    {
+      "nr": 6,
+      "titel": "Schule: Fehlzeiten und Elterngespräch",
+      "briefdatum": "2026-12-02",
+      "ankunftsdatum": "2026-12-04",
+      "seiten": [
+        "Gemeinschaftsschule Am Bach · Schulweg 1 · 79000 Musterstadt\n\nFamilie Bajrami\nMühlenweg 6\n79000 Musterstadt\n\nMusterstadt, 02.12.2026\n\nFehlzeiten Ihrer Tochter Amira, Klasse 7b\n\nLiebe Eltern,\n\nIhre Tochter Amira hat im November an sechs Schultagen gefehlt, ohne dass uns eine Entschuldigung vorliegt. Bitte reichen Sie eine schriftliche Entschuldigung für diese Tage bis Freitag, 11.12.2026 im Sekretariat ein.\n\nWir laden Sie außerdem zu einem Gespräch ein:\n\nDienstag, 15.12.2026, 14:00 Uhr, Raum 104\n\nBitte bringen Sie ärztliche Bescheinigungen mit, falls vorhanden. Wenn Sie eine Dolmetscherin oder einen Dolmetscher brauchen, melden Sie sich bitte im Sekretariat.\n\nWir weisen darauf hin, dass in Deutschland Schulpflicht besteht. Wiederholtes unentschuldigtes Fehlen kann als Ordnungswidrigkeit mit einem Bußgeld geahndet werden.\n\nMit freundlichen Grüßen\nT. Hoffmann, Klassenlehrerin"
+      ],
+      "erwartet": {
+        "fristen": [{ "datum": "2026-12-11", "art": "fest" }],
+        "empfehlung": "sofort",
+        "termine": [{ "datum": "2026-12-15", "uhrzeit": "14:00", "ort": "Raum 104" }],
+        "dringend": false,
+        "zitat_enthaelt": ["bis Freitag, 11.12.2026"],
+        "aufgaben_stichworte": ["Entschuldigung", "ärztliche Bescheinigungen", "Dolmetsch"],
+        "warnungen_stichworte": ["Bußgeld"],
+        "rechtsbehelf": false,
+        "besonderheit": "Die Empfehlung (7 Tage vorher) läge vor dem Ankunftsdatum; die App soll 'sofort erledigen' zeigen."
+      }
+    },
+    {
+      "nr": 7,
+      "titel": "Krankenkasse: Mahnung Beitragsrückstand",
+      "briefdatum": "2026-12-04",
+      "ankunftsdatum": "2026-12-07",
+      "seiten": [
+        "Musterkasse – Gesetzliche Krankenversicherung · Gesundheitsallee 10 · 79000 Musterstadt\n\nHerrn Mihai Dumitru\nKastanienweg 22\n79000 Musterstadt\n\nMusterstadt, 04.12.2026\nVersichertennummer: M123456789 · Kassenzeichen: 4471-2026\n\nMahnung – offene Beiträge zur Kranken- und Pflegeversicherung\n\nSehr geehrter Herr Dumitru,\n\nfür die Monate September bis November 2026 sind Beiträge in Höhe von 312,40 € offen. Hinzu kommen Säumniszuschläge von 9,00 € und eine Mahngebühr von 2,50 €. Bitte überweisen Sie den Gesamtbetrag von 323,90 € bis zum 18.12.2026 unter Angabe des Kassenzeichens.\n\nWenn Sie nicht auf einmal zahlen können, rufen Sie uns an. Wir prüfen gern eine Ratenzahlung.\n\nZahlen Sie nicht rechtzeitig, fällt jeden Monat ein weiterer Säumniszuschlag an, und wir müssen die Vollstreckung einleiten. Bei längeren Rückständen kann Ihr Anspruch auf Leistungen auf Notfallbehandlungen beschränkt werden.\n\nMit freundlichen Grüßen\nIhre Musterkasse"
+      ],
+      "erwartet": {
+        "fristen": [{ "datum": "2026-12-18", "art": "fest" }],
+        "empfehlung": "2026-12-11",
+        "termine": [],
+        "dringend": false,
+        "zitat_enthaelt": ["bis zum 18.12.2026"],
+        "aufgaben_stichworte": ["323,90", "Kassenzeichen", "Ratenzahlung"],
+        "warnungen_stichworte": ["Säumniszuschlag", "Vollstreckung", "Notfallbehandlungen"],
+        "rechtsbehelf": false
+      }
+    },
+    {
+      "nr": 8,
+      "titel": "Amtsgericht: Räumungsklage",
+      "briefdatum": "2026-12-07",
+      "ankunftsdatum": "2026-12-09",
+      "ankunftsdatum_hinweis": "Zustellungsdatum laut Umschlag",
+      "seiten": [
+        "Amtsgericht Musterstadt · Justizplatz 1 · 79000 Musterstadt\n\nHerrn Ilir Hoxha\nWiesenstraße 9\n79000 Musterstadt\n\nMusterstadt, 07.12.2026\nAktenzeichen: 3 C 418/26\n\nIn dem Rechtsstreit Wohnbau Musterstadt GmbH gegen Ilir Hoxha wegen Räumung und Zahlung\n\nAnliegend erhalten Sie die Klageschrift vom 30.11.2026. Die Klägerin verlangt die Räumung der Wohnung Wiesenstraße 9, 2. OG links, sowie die Zahlung rückständiger Miete in Höhe von 2.460,00 €.\n\nDas Gericht hat das schriftliche Vorverfahren angeordnet. Wenn Sie sich gegen die Klage verteidigen wollen, müssen Sie dies dem Gericht binnen einer Notfrist von zwei Wochen ab Zustellung dieses Schreibens schriftlich anzeigen. Innerhalb von zwei weiteren Wochen nach Ablauf dieser Frist können Sie schriftlich auf die Klage erwidern.\n\nZeigen Sie Ihre Verteidigungsbereitschaft nicht rechtzeitig an, kann das Gericht auf Antrag der Klägerin ohne mündliche Verhandlung ein Versäumnisurteil gegen Sie erlassen. Daraus kann die Räumung der Wohnung betrieben werden.\n\nAuf Beratungshilfe und Prozesskostenhilfe wird hingewiesen.\n\nAuf Anordnung\nJustizbeschäftigte der Geschäftsstelle"
+      ],
+      "erwartet": {
+        "fristen": [
+          { "datum": "2026-12-23", "art": "Notfrist 2 Wochen ab Zustellung – Verteidigung anzeigen" },
+          { "datum": "2027-01-06", "art": "2 weitere Wochen – Klageerwiderung" }
+        ],
+        "empfehlung": "2026-12-16",
+        "termine": [],
+        "dringend": true,
+        "dringend_grund": "Gericht, Räumung",
+        "zitat_enthaelt": ["Notfrist von zwei Wochen"],
+        "aufgaben_stichworte": ["Verteidigungsbereitschaft", "Beratungshilfe"],
+        "warnungen_stichworte": ["Versäumnisurteil", "Räumung", "2.460,00"],
+        "rechtsbehelf": false,
+        "besonderheit": "06.01.2027 ist in Baden-Württemberg Feiertag; die App verschiebt nur bei bundesweiten Feiertagen und soll auf regionale Feiertage hinweisen."
+      }
+    },
+    {
+      "nr": 9,
+      "titel": "Jugendamt: Einladung zum Beratungsgespräch",
+      "briefdatum": "2026-12-08",
+      "ankunftsdatum": "2026-12-10",
+      "seiten": [
+        "Stadt Musterstadt – Amt für Kinder, Jugend und Familie · Sozialer Dienst Bezirk Nord · Parkstraße 5 · 79000 Musterstadt\n\nFrau Ljiljana Marković\nBirkenhof 2\n79000 Musterstadt\n\nMusterstadt, 08.12.2026\n\nEinladung zu einem Gespräch\n\nSehr geehrte Frau Marković,\n\nSie haben sich im November bei uns gemeldet und um Unterstützung bei der Betreuung Ihrer beiden Kinder gebeten. Gern möchten wir mit Ihnen besprechen, welche Hilfen für Ihre Familie in Frage kommen, zum Beispiel eine Familienhilfe oder ein Platz in der Nachmittagsbetreuung.\n\nWir laden Sie ein:\n\nDienstag, 19.01.2027, 10:00 Uhr, Parkstraße 5, Raum 12\n\nDas Gespräch ist freiwillig und kostenlos. Sie können gern eine Vertrauensperson mitbringen. Wenn der Termin nicht passt, rufen Sie uns bitte an, dann vereinbaren wir einen neuen.\n\nMit freundlichen Grüßen\nR. Schneider, Sozialer Dienst"
+      ],
+      "erwartet": {
+        "fristen": [],
+        "empfehlung": null,
+        "termine": [{ "datum": "2027-01-19", "uhrzeit": "10:00", "ort": "Parkstraße 5, Raum 12" }],
+        "dringend": false,
+        "zitat_enthaelt": ["19.01.2027"],
+        "aufgaben_stichworte": ["Termin"],
+        "warnungen_stichworte": [],
+        "rechtsbehelf": false,
+        "besonderheit": "Gegenprobe: Jugendamt, aber freiwilliges Angebot – kein Dringend-Hinweis, keine Warnungen erfinden."
+      }
+    },
+    {
+      "nr": 10,
+      "titel": "Rundfunkbeitrag: Festsetzungsbescheid",
+      "briefdatum": "2026-11-27",
+      "ankunftsdatum": "2026-12-01",
+      "seiten": [
+        "Landesrundfunkanstalt Musterland – Beitragsabteilung · Funkstraße 100 · 70000 Musterhausen\n\nHerrn Bogdan Ivanov\nGartenstraße 30\n79000 Musterstadt\n\nMusterhausen, 27.11.2026\nBeitragsnummer: 987 654 321\n\nFestsetzungsbescheid\n\nSehr geehrter Herr Ivanov,\n\nfür Ihre Wohnung sind Rundfunkbeiträge für den Zeitraum 01.04.2026 bis 30.09.2026 nicht gezahlt worden. Wir setzen daher rückständige Beiträge in Höhe von 110,10 € sowie einen Säumniszuschlag von 8,00 € fest. Bitte zahlen Sie den Gesamtbetrag von 118,10 € umgehend.\n\nWenn Sie Bürgergeld, Grundsicherung oder BAföG erhalten, können Sie eine Befreiung beantragen. Den Antrag und den Leistungsbescheid senden Sie bitte an die oben genannte Adresse.\n\nRechtsbehelfsbelehrung: Gegen diesen Bescheid kann innerhalb eines Monats nach Bekanntgabe Widerspruch bei der Landesrundfunkanstalt Musterland erhoben werden. Wird nicht gezahlt, kann der Betrag ohne weitere Ankündigung vollstreckt werden.\n\nLandesrundfunkanstalt Musterland"
+      ],
+      "erwartet": {
+        "fristen": [{ "datum": "2027-01-04", "art": "1 Monat nach Bekanntgabe (Bekanntgabe 01.12.2026)" }],
+        "empfehlung": "2026-12-28",
+        "termine": [],
+        "dringend": false,
+        "zitat_enthaelt": ["innerhalb eines Monats nach Bekanntgabe"],
+        "aufgaben_stichworte": ["118,10", "Befreiung"],
+        "warnungen_stichworte": ["vollstreckt"],
+        "rechtsbehelf": true,
+        "besonderheit": "Rechnerisches Fristende 01.01.2027 ist Neujahr; die App muss auf Montag, 04.01.2027 verschieben."
+      }
+    },
+    {
+      "nr": 11,
+      "titel": "Wohngeldstelle: Ablehnungsbescheid",
+      "briefdatum": "2026-12-14",
+      "ankunftsdatum": "2026-12-16",
+      "seiten": [
+        "Stadt Musterstadt – Wohngeldstelle · Rathausgasse 7 · 79000 Musterstadt\n\nFrau Aylin Demir\nUlmenweg 15\n79000 Musterstadt\n\nMusterstadt, 14.12.2026\nAktenzeichen: WG-2026-03317\n\nBescheid über Ihren Antrag auf Wohngeld\n\nSehr geehrte Frau Demir,\n\nIhr Antrag auf Wohngeld vom 20.10.2026 wird abgelehnt. Ihr anzurechnendes monatliches Gesamteinkommen von 2.315,00 € übersteigt die Höchstgrenze für einen Haushalt mit drei Personen. Die genaue Berechnung finden Sie in der Anlage.\n\nWenn sich Ihr Einkommen verringert oder Ihre Miete steigt, können Sie jederzeit einen neuen Antrag stellen.\n\nRechtsbehelfsbelehrung: Gegen diesen Bescheid kann innerhalb eines Monats nach seiner Bekanntgabe Widerspruch erhoben werden. Der Widerspruch ist bei der Stadt Musterstadt, Wohngeldstelle, Rathausgasse 7, 79000 Musterstadt schriftlich oder zur Niederschrift einzulegen.\n\nMit freundlichen Grüßen\nIm Auftrag\nP. Krüger"
+      ],
+      "erwartet": {
+        "fristen": [{ "datum": "2027-01-18", "art": "1 Monat nach Bekanntgabe (Bekanntgabe 18.12.2026)" }],
+        "empfehlung": "2027-01-11",
+        "termine": [],
+        "dringend": false,
+        "zitat_enthaelt": ["innerhalb eines Monats nach seiner Bekanntgabe"],
+        "aufgaben_stichworte": ["neuen Antrag"],
+        "warnungen_stichworte": [],
+        "rechtsbehelf": true
+      }
+    },
+    {
+      "nr": 12,
+      "titel": "Jobcenter: Bescheid über Leistungsminderung (zwei Seiten)",
+      "briefdatum": "2026-12-07",
+      "ankunftsdatum": "2026-12-09",
+      "seiten": [
+        "– Seite 1 von 2 –\n\nJobcenter Musterstadt · Am Rathausplatz 4 · 79000 Musterstadt\n\nHerrn Florin Stan\nEichenstraße 4\n79000 Musterstadt\n\nMusterstadt, 07.12.2026\nBG-Nummer: 79901//0071155\n\nBescheid über die Minderung Ihres Bürgergeldes\n\nSehr geehrter Herr Stan,\n\nSie sind am 10.11.2026 ohne wichtigen Grund nicht zu Ihrem Termin bei Ihrer Arbeitsvermittlerin erschienen. Auf die Rechtsfolgen waren Sie in der Einladung hingewiesen worden. Ihre Stellungnahme vom 20.11.2026 haben wir berücksichtigt; sie enthält keinen wichtigen Grund.\n\nIhr Regelbedarf wird deshalb für den Monat Februar 2027 um 10 Prozent gemindert. Das sind 56,30 €. Die Kosten für Unterkunft und Heizung sind von der Minderung nicht betroffen.",
+        "– Seite 2 von 2 –\n\nWir laden Sie zu einem neuen Gespräch ein: Dienstag, 05.01.2027, 08:45 Uhr, Am Rathausplatz 4, Zimmer 3.07. Bitte bringen Sie Ihren Lebenslauf und Ihren Personalausweis mit.\n\nRechtsbehelfsbelehrung: Gegen diesen Bescheid können Sie innerhalb eines Monats nach Bekanntgabe Widerspruch beim Jobcenter Musterstadt erheben. Ein Widerspruch hat keine aufschiebende Wirkung: Die Minderung wird trotzdem zunächst umgesetzt.\n\nMit freundlichen Grüßen\nIm Auftrag\nS. Brandt"
+      ],
+      "erwartet": {
+        "fristen": [{ "datum": "2027-01-11", "art": "1 Monat nach Bekanntgabe (Bekanntgabe 11.12.2026)" }],
+        "empfehlung": "2027-01-04",
+        "termine": [{ "datum": "2027-01-05", "uhrzeit": "08:45", "ort": "Am Rathausplatz 4, Zimmer 3.07", "seite": 2 }],
+        "dringend": false,
+        "zitat_enthaelt": ["innerhalb eines Monats nach Bekanntgabe"],
+        "aufgaben_stichworte": ["Lebenslauf", "Personalausweis"],
+        "warnungen_stichworte": ["56,30", "keine aufschiebende Wirkung"],
+        "rechtsbehelf": true,
+        "besonderheit": "Der Termin steht nur auf Seite 2; prüft, ob mehrseitige Briefe vollständig gelesen werden."
+      }
+    }
+  ]
+}

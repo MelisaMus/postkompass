@@ -28,3 +28,5 @@
 - [x] Einmalige Einwilligung im Prüfablauf mit zweisprachigem Vorlesen und lokalem Druck ergänzen.
 - [x] Datenschutzerklärung und README laut Einwilligungs-Anhang aktualisieren; Vertragsprüfpunkte nur in der Entwicklung markieren.
 - [x] Einwilligungsregeln testen und Ablauf auf kleinen sowie großen Bildschirmen prüfen.
+
+- [x] Testbank für den Modellvergleich (/test/lauf, nur bei TESTMODUS) mit den 12 Testbriefen; Seite bei TESTMODUS=true im Browser noch ungeprüft.

@@ -740,3 +740,14 @@ svg { stroke-width: 1.8; }
   .home-shell { display: block; }
   .page-main { padding: 0; }
 }
+
+/* Testbank (nur TESTMODUS) */
+.testbench fieldset { border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin: 16px 0; display: grid; gap: 8px; }
+.testbench legend { font-weight: 700; padding: 0 8px; }
+.testbench select { border: 1px solid var(--border); border-radius: 8px; padding: 10px; min-height: 48px; }
+.testbench-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0; }
+.testbench-run { border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin: 16px 0; display: grid; gap: 12px; }
+.testbench-run h2 { font-size: 1.25rem; }
+.testbench-columns { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.testbench-columns ul { list-style: disc; padding-left: 1.25rem; }
+.testbench-choice { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }

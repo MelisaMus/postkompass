@@ -42,3 +42,4 @@ use the editor.
 - Keep per-letter consent only in the review dialog's React state and use centrally prepared translations plus a print-only portal; this prevents pre-consent AI calls and persistence of consent or letter contents.
 - Run OCR lazily in a browser worker on flattened reviewed images with same-origin worker/core/language assets and cacheMethod none; text mode requires renewed text review and consent and rejects image payloads to prevent document leakage.
 - Use StartShell for shared navigation and footer on every page, global approved design tokens for portals too, and LetterProgress for the four-stage workflow; this keeps presentation consistent without changing consent or AI boundaries.
+- Gate the model testbench (/test/lauf, testbench.functions.ts) on server env TESTMODUS="true" and accept only letter numbers from src/test/testbriefe.json; it bills AI credits and must never take user uploads.

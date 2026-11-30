@@ -15,6 +15,7 @@ import { Route as DatenschutzRouteImport } from './routes/datenschutz'
 import { Route as ErgebnisRouteImport } from './routes/ergebnis'
 import { Route as ImpressumRouteImport } from './routes/impressum'
 import { Route as UeberUnsRouteImport } from './routes/ueber-uns'
+import { Route as TestLaufRouteImport } from './routes/test.lauf'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -46,6 +47,11 @@ const UeberUnsRoute = UeberUnsRouteImport.update({
   path: '/ueber-uns',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TestLaufRoute = TestLaufRouteImport.update({
+  id: '/test/lauf',
+  path: '/test/lauf',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -54,6 +60,7 @@ export interface FileRoutesByFullPath {
   '/ergebnis': typeof ErgebnisRoute
   '/impressum': typeof ImpressumRoute
   '/ueber-uns': typeof UeberUnsRoute
+  '/test/lauf': typeof TestLaufRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -62,6 +69,7 @@ export interface FileRoutesByTo {
   '/ergebnis': typeof ErgebnisRoute
   '/impressum': typeof ImpressumRoute
   '/ueber-uns': typeof UeberUnsRoute
+  '/test/lauf': typeof TestLaufRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -71,6 +79,7 @@ export interface FileRoutesById {
   '/ergebnis': typeof ErgebnisRoute
   '/impressum': typeof ImpressumRoute
   '/ueber-uns': typeof UeberUnsRoute
+  '/test/lauf': typeof TestLaufRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -81,6 +90,7 @@ export interface FileRouteTypes {
     | '/ergebnis'
     | '/impressum'
     | '/ueber-uns'
+    | '/test/lauf'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -89,6 +99,7 @@ export interface FileRouteTypes {
     | '/ergebnis'
     | '/impressum'
     | '/ueber-uns'
+    | '/test/lauf'
   id:
     | '__root__'
     | '/'
@@ -97,6 +108,7 @@ export interface FileRouteTypes {
     | '/ergebnis'
     | '/impressum'
     | '/ueber-uns'
+    | '/test/lauf'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -106,6 +118,7 @@ export interface RootRouteChildren {
   ErgebnisRoute: typeof ErgebnisRoute
   ImpressumRoute: typeof ImpressumRoute
   UeberUnsRoute: typeof UeberUnsRoute
+  TestLaufRoute: typeof TestLaufRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -152,6 +165,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UeberUnsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/test/lauf': {
+      id: '/test/lauf'
+      path: '/test/lauf'
+      fullPath: '/test/lauf'
+      preLoaderRoute: typeof TestLaufRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -162,6 +182,7 @@ const rootRouteChildren: RootRouteChildren = {
   ErgebnisRoute: ErgebnisRoute,
   ImpressumRoute: ImpressumRoute,
   UeberUnsRoute: UeberUnsRoute,
+  TestLaufRoute: TestLaufRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
