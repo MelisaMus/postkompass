@@ -11,7 +11,7 @@ export const Route = createFileRoute("/barrierefreiheit")({
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
   ] }),
-  component: () => <BriefShell steps={false}><main className="page-main legal-page">
+  component: () => <BriefShell steps={false}><main id="hauptinhalt" className="page-main legal-page">
     <Link to="/" className="legal-back"><ArrowLeft size={18}/> Zur Startseite</Link>
     <h1>Barrierefreiheit</h1>
     <p>Erklärung zur Barrierefreiheit folgt.</p>

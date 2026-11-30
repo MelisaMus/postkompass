@@ -12,30 +12,18 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { Toaster } from "@/components/ui/sonner";
-import { LegalLinks } from "@/components/legal-links";
+import { BriefShell } from "@/components/brief-shell";
+import { Button } from "@/components/ui/button";
 import { LetterSessionProvider } from "@/components/letter-session";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
-        </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Go home
-          </Link>
-        </div>
-        <div className="mt-8"><LegalLinks /></div>
-      </div>
-    </div>
+    <BriefShell steps={false}><main id="hauptinhalt" className="page-main status-page">
+      <h1>Seite nicht gefunden</h1>
+      <p>Diese Seite gibt es nicht oder sie wurde verschoben.</p>
+      <div className="status-actions"><Button asChild variant="action" size="touch"><Link to="/">Zur Startseite</Link></Button></div>
+    </main></BriefShell>
   );
 }
 
@@ -47,34 +35,21 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   }, [error]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
-        </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
-        </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-2">
-          <button
+    <BriefShell steps={false}><main id="hauptinhalt" className="page-main status-page">
+        <h1>Die Seite konnte nicht geladen werden.</h1>
+        <p>Bitte versuche es erneut oder gehe zurück zur Startseite.</p>
+        <div className="status-actions">
+          <Button variant="action" size="touch"
             onClick={() => {
               router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Try again
-          </button>
-          <a
-            href="/"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
-          >
-            Go home
-          </a>
+            Erneut versuchen
+          </Button>
+          <Button asChild variant="upload" size="touch"><a href="/">Zur Startseite</a></Button>
         </div>
-        <div className="mt-8"><LegalLinks /></div>
-      </div>
-    </div>
+    </main></BriefShell>
   );
 }
 

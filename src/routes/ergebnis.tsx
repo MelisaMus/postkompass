@@ -33,7 +33,7 @@ export const Route = createFileRoute("/ergebnis")({
 
 function Results() {
   const { session } = useLetterSession();
-  return <BriefShell result>{session ? <LetterResults letter={session.letter} arrivalDate={session.arrivalDate} today={session.today}/> : <main className="page-main"><div className="page-heading"><Mail className="mx-auto mb-5 text-primary" size={42}/><h1>Noch kein Brief vorhanden.</h1><p>Briefe und Ergebnisse werden nicht gespeichert.<br/>Bitte füge deinen Brief erneut hinzu.</p><Button asChild variant="action" size="touch" className="mt-6"><Link to="/">Brief hinzufügen</Link></Button></div></main>}</BriefShell>;
+  return <BriefShell result steps={!!session}>{session ? <LetterResults letter={session.letter} arrivalDate={session.arrivalDate} today={session.today}/> : <main id="hauptinhalt" className="page-main status-page"><div className="page-heading"><Mail className="mx-auto mb-5 text-primary" size={42}/><h1>Noch kein Brief vorhanden.</h1><p>Briefe und Ergebnisse werden nicht gespeichert.<br/>Bitte füge deinen Brief erneut hinzu.</p><Button asChild variant="action" size="touch" className="mt-6"><Link to="/">Brief hinzufügen</Link></Button></div></main>}</BriefShell>;
 }
 
 function LetterResults({ letter, arrivalDate, today }: { letter: Letter; arrivalDate: string; today: string }) {
@@ -75,7 +75,7 @@ function LetterResults({ letter, arrivalDate, today }: { letter: Letter; arrival
   const dateText = briefDate ? formatDate(briefDate) : "nicht erkannt";
   const labels = deadlineLabels[language];
 
-  return <main className="page-main result-main fade-in">
+  return <main id="hauptinhalt" className="page-main result-main fade-in">
     {advice && <UrgentAdviceNotice german={advice.german} target={translated?.dringend_hinweis_ziel ?? ""} services={advice.services} {...card}/>}
     <div className="result-topbar"><Link to="/"><ArrowLeft size={17}/> Neuer Brief</Link><Select value={sprache} onValueChange={(code) => { void navigate({ to: "/ergebnis", search: { sprache: code === "de" ? "de" : getLanguage(code).code }, replace: true }); }}><SelectTrigger className="language-select" aria-label="Zielsprache"><SelectValue/></SelectTrigger><SelectContent><SelectItem value="de">Nur Leichtes Deutsch</SelectItem>{languages.map((item) => <SelectItem key={item.code} value={item.code}>{item.label} · {item.native}</SelectItem>)}</SelectContent></Select></div>
     <div className="page-heading result-heading"><span className="eyebrow"><Mail size={15}/> Gemeinsam Klarheit finden</span><h1>Dein Brief, einfach erklärt.</h1><p>Das ist wichtig. Das sind deine nächsten Schritte.</p></div>

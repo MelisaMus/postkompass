@@ -1,6 +1,6 @@
 # Brief verstehen
 - [x] Neue Startseite für Handy und Desktop gestalten und prüfen.
-- [ ] Übrige Seiten, vierstufige Anzeige und gemeinsame Metadaten vereinheitlichen — wartet auf Freigabe der Startseitengestaltung.
+- [x] Freigegebene Gestaltung auf alle übrigen Seiten, Prüfdialoge und die vierstufige Anzeige übertragen; 119 Tests sowie alle Seiten und echten Briefablauf bei Handy-/Desktopgrößen geprüft.
 - [x] Lokale OCR mit selbst ausgelieferten Dateien und umschaltbarem Textweg ergänzen.
 - [x] Erkannten Text prüfen, persönliche Daten vorschlagen und Einwilligung vor bildfreiem Versand verlangen.
 - [x] Datenschutz und README ergänzen; 118 Tests und Browserablauf mit zwei erfundenen Seiten geprüft.

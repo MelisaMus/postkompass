@@ -8,10 +8,6 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
-@import "@fontsource/dm-sans/400.css";
-@import "@fontsource/dm-sans/500.css";
-@import "@fontsource/dm-sans/600.css";
-@import "@fontsource/dm-sans/700.css";
 @import "@fontsource/atkinson-hyperlegible/400.css";
 @import "@fontsource/atkinson-hyperlegible/700.css";
 @import "@fontsource/space-grotesk/700.css";
@@ -77,7 +73,7 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  --font-sans: "DM Sans", "Arial", sans-serif;
+  --font-sans: "Atkinson Hyperlegible", "Arial", sans-serif;
   --color-primary-hover: var(--primary-hover);
   --color-paper: var(--paper);
   --color-urgent: var(--urgent);
@@ -489,8 +485,8 @@ button, input, textarea { font: inherit; }
 .origin-story .origin-signature { font-style: italic; color: var(--muted-foreground); margin-bottom: 0; }
 @media (max-width: 640px) { .origin-story { grid-template-columns: minmax(0,1fr); padding: 20px; } }
 
-/* First-stage start-page preview: no changes to existing page tokens. */
-.home-shell {
+/* Approved Postkompass design, shared by pages and portals. */
+:root {
   --background: oklch(1.000000 0.000000 89.8756);
   --foreground: oklch(0.257355 0.026153 255.7576);
   --card: oklch(1.000000 0.000000 89.8756);
@@ -512,10 +508,19 @@ button, input, textarea { font: inherit; }
   --home-font-body: "Atkinson Hyperlegible", Arial, sans-serif;
   --home-font-heading: "Space Grotesk", Arial, sans-serif;
   --font-sans: var(--home-font-body);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --radius: 0.75rem;
+  --shadow-tool: none;
+  --redaction-surface: var(--muted);
+}
+.home-shell {
   color: var(--foreground);
   background: var(--background);
-  font-family: var(--home-font-body);
+  font-family: var(--font-sans);
   min-height: 100svh;
+  display: flex;
+  flex-direction: column;
 }
 .home-shell h1, .home-shell h2, .home-shell h3, .home-brand strong { font-family: var(--home-font-heading); font-weight: 700; }
 .home-shell svg { stroke-width: 1.8; flex-shrink: 0; }
@@ -636,4 +641,97 @@ button, input, textarea { font: inherit; }
   .home-brand > svg { width: 30px; height: 30px; }
   .home-navigation { font-size: 14px; }
   .home-upload { padding: 16px; }
+}
+
+/* Shared reading pages and the four-stage letter workflow. */
+h1, h2, h3, [data-slot="dialog-title"], .redactor-header h2 { font-family: var(--home-font-heading); font-weight: 700; }
+svg { stroke-width: 1.8; }
+:is(a, button, summary, input, textarea, [role="combobox"], [role="checkbox"]):focus-visible { outline: 3px solid var(--ring); outline-offset: 4px; }
+.home-shell > main { flex: 1; }
+.home-footer { margin-top: auto; }
+.page-main { max-width: 1160px; padding: 40px 20px 64px; }
+.legal-page { max-width: 800px; font-size: 20px; line-height: 1.7; }
+.legal-page h1 { font-size: 40px; line-height: 1.2; margin: 24px 0 32px; overflow-wrap: anywhere; }
+.legal-page h2 { font-size: 24px; line-height: 1.4; margin: 32px 0 12px; }
+.legal-page section { margin-top: 32px; }
+.legal-page section p + p { margin-top: 16px; }
+.legal-page .legal-back { min-height: 48px; margin: 0; }
+.legal-warning { background: var(--muted); color: var(--foreground); border: 1px solid var(--border); }
+.legal-review { background: var(--secondary); color: var(--foreground); }
+.letter-progress { max-width: 1160px; width: 100%; margin: 0 auto; padding: 32px 20px 0; }
+.letter-progress ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.letter-progress li { min-width: 0; display: flex; align-items: center; gap: 12px; color: var(--muted-foreground); font-size: 16px; line-height: 1.4; }
+.progress-number { flex: 0 0 36px; width: 36px; height: 36px; border: 1px solid var(--border); border-radius: 50%; display: grid; place-items: center; font-weight: 700; }
+.letter-progress .current { color: var(--primary); font-weight: 700; }
+.letter-progress .current .progress-number { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+.letter-progress .complete .progress-number { background: var(--secondary); color: var(--primary); border-color: var(--secondary); }
+.result-heading h1 { font-size: 36px; }
+.page-heading > p { font-size: 20px; }
+.eyebrow { font-size: 14px; text-transform: none; }
+.result-topbar > a { min-height: 48px; font-size: 18px; }
+.result-topbar .language-select { width: 300px; font-size: 17px; min-height: 52px; }
+.result-card { border-radius: 12px; box-shadow: none; }
+.result-card-header { padding: 24px 24px 0; gap: 16px; }
+.result-card h2 { font-size: 23px; line-height: 1.3; }
+.result-card-body { padding: 16px 24px 24px; }
+.card-icon { width: 44px; height: 44px; border-radius: 10px; }
+.bilingual p, .bilingual .translation { font-size: 20px; line-height: 1.6; }
+.bilingual .translation { margin-top: 16px; padding-left: 16px; }
+.card-speech { padding: 8px 16px; background: transparent; gap: 8px; }
+.card-speech button { min-height: 48px; font-size: 17px; }
+.field-label { font-size: 18px; font-weight: 700; }
+.field-hint { font-size: 15px; line-height: 1.5; }
+.date-field input, .language-select { min-height: 52px; font-size: 17px; }
+.sender-meta, .todo-deadline, .deadline-label, .deadline-recommendation, .deadline-quote, .legal-notice { font-size: 16px; line-height: 1.6; }
+.deadline-date { font-size: 32px; }
+.reading-warning { font-size: 18px; border-radius: 12px; }
+.reading-warning:has(> svg + p) { background: var(--muted); color: var(--foreground); }
+.todo-checkbox { width: 28px; height: 28px; }
+.redactor-dialog { border-radius: 12px; box-shadow: none; }
+.redactor-header, .redactor-body, .redactor-footer { padding: 24px; }
+.redactor-header { padding-right: 48px; }
+.redactor-header .letter-progress { padding: 0 0 24px; }
+.redactor-header .letter-progress ol { gap: 12px; }
+.redactor-header .letter-progress li { display: grid; justify-items: start; gap: 8px; font-size: 14px; }
+.redactor-header .progress-number { width: 32px; height: 32px; }
+.redactor-note, .redactor-review-hint { font-size: 17px; line-height: 1.6; }
+.redactor-howto { font-size: 18px; }
+.redactor-hint { border-radius: 10px; box-shadow: none; }
+.redactor-footer { padding-top: 16px; padding-bottom: 16px; }
+.redactor-dialog button, .result-main button { border-radius: 10px; box-shadow: none; font-weight: 700; white-space: normal; }
+.redactor-dialog button { min-height: 48px; }
+.redactor-toolbar button { min-width: 48px; }
+.redactor-dialog button:has(> svg:only-child) { min-width: 48px; }
+.redactor-footer > button, .result-actions button { min-height: 54px; font-size: 18px; }
+.ocr-editor { border-radius: 10px; }
+.consent-choice { font-size: 18px; }
+.status-page { max-width: 720px; text-align: center; padding-top: 64px; }
+.status-page h1 { font-size: 36px; line-height: 1.25; }
+.status-page p { font-size: 20px; line-height: 1.6; margin-top: 24px; }
+.status-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-top: 32px; }
+@media (max-width: 767px) {
+  .page-main { padding: 32px 20px 48px; }
+  .legal-page { font-size: 18px; }
+  .legal-page h1 { font-size: 32px; margin: 24px 0; }
+  .legal-page h2 { font-size: 22px; }
+  .letter-progress { padding-top: 24px; }
+  .letter-progress ol { gap: 8px; }
+  .letter-progress li { display: grid; align-content: start; gap: 8px; font-size: 13px; }
+  .result-heading h1 { font-size: 30px; }
+  .result-topbar { flex-wrap: wrap; gap: 8px; }
+  .result-topbar .language-select { width: 100%; }
+  .result-card-header { padding: 20px 20px 0; }
+  .result-card-body { padding: 16px 20px 20px; }
+  .result-card h2 { font-size: 22px; }
+  .bilingual p, .bilingual .translation { font-size: 19px; }
+  .redactor-header, .redactor-body, .redactor-footer { padding: 16px; }
+  .redactor-header { padding-right: 40px; }
+  .redactor-header .letter-progress ol { gap: 8px; }
+  .redactor-header .letter-progress li { font-size: 12px; overflow-wrap: anywhere; }
+  .deadline-date { font-size: 28px; }
+}
+@media print {
+  .home-header, .home-footer, .home-skip, .letter-progress { display: none !important; }
+  .home-shell { display: block; }
+  .page-main { padding: 0; }
 }

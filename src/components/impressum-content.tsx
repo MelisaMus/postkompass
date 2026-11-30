@@ -10,7 +10,7 @@ export function BackHome() {
 export function ImpressumContent({ config, dev = false }: { config: LegalConfig; dev?: boolean }) {
   const missing = placeholderFields(config);
   const phone = visiblePhone(config.telefon);
-  return <main className="page-main legal-page">
+  return <main id="hauptinhalt" className="page-main legal-page">
     <BackHome/>
     {dev && missing.length > 0 && <div role="alert" className="legal-warning"><TriangleAlert size={20}/><span>Entwicklungshinweis: Im Impressum fehlen noch Angaben ({missing.join(", ")}). Bitte in src/config/legal.ts ergänzen.</span></div>}
     <h1>Impressum</h1>

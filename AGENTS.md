@@ -41,4 +41,4 @@ use the editor.
 - Require local review before analysis; flatten redactions into fresh image pixels and send only reviewed images and edited text, never original files or PDF text layers, so covered content cannot reach the AI.
 - Keep per-letter consent only in the review dialog's React state and use centrally prepared translations plus a print-only portal; this prevents pre-consent AI calls and persistence of consent or letter contents.
 - Run OCR lazily in a browser worker on flattened reviewed images with same-origin worker/core/language assets and cacheMethod none; text mode requires renewed text review and consent and rejects image payloads to prevent document leakage.
-- Keep the start-page redesign opt-in through StartShell and scoped design tokens until approved; pass arrival and language controls into local review without changing the existing consent or AI boundaries.
+- Use StartShell for shared navigation and footer on every page, global approved design tokens for portals too, and LetterProgress for the four-stage workflow; this keeps presentation consistent without changing consent or AI boundaries.

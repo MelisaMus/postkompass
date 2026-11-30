@@ -22,7 +22,7 @@ function ContractReview({ children }: { children: ReactNode }) {
 }
 
 function Datenschutz() {
-  return <BriefShell steps={false}><main className="page-main legal-page">
+  return <BriefShell steps={false}><main id="hauptinhalt" className="page-main legal-page">
     <BackHome/>
     <h1>Datenschutzerklärung</h1>
     <section><h2>1. Verantwortliche Stelle</h2>

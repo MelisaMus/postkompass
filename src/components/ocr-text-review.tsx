@@ -8,6 +8,7 @@ import { ocrConfig, requestConfig } from "@/config/analysis";
 import type { OcrPage } from "@/lib/ocr-letter";
 import { findPersonalData, replacePersonalData } from "@/lib/pii";
 import { joinReviewedPages } from "@/lib/analysis-input";
+import { LetterProgress } from "./letter-progress";
 
 function MarkedText({ text, page }: { text: string; page: OcrPage }) {
   const ranges = findPersonalData(text).map((item) => ({ ...item, kind: "pii" }));
@@ -65,6 +66,7 @@ export function OcrTextReview({ pages, extraText, language, onBack, onCancel, on
   return <Dialog open onOpenChange={(open) => { if (!open && !busy) onCancel(); }}>
     <DialogContent className="redactor-dialog ocr-dialog" onInteractOutside={(event) => event.preventDefault()} onEscapeKeyDown={(event) => { if (busy) event.preventDefault(); }}>
       <header className="redactor-header">
+        <LetterProgress current={complete ? 3 : 2}/>
         <DialogTitle className="text-xl">Erkannten Text prüfen</DialogTitle>
         <DialogDescription className="mt-2 text-base">Noch nichts gesendet. Nur der geprüfte Text wird an die KI gesendet, keine Bilder.</DialogDescription>
       </header>

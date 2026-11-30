@@ -3,7 +3,7 @@ import { Compass, ExternalLink } from "lucide-react";
 import type { ReactNode } from "react";
 import { legal } from "@/config/legal";
 
-/** Opt-in start page preview; the existing workflow shell stays unchanged. */
+/** Shared navigation and footer for all Postkompass pages. */
 export function StartShell({ children }: { children: ReactNode }) {
   return <div className="home-shell">
     <a className="home-skip" href="#hauptinhalt">Zum Inhalt</a>
@@ -14,7 +14,7 @@ export function StartShell({ children }: { children: ReactNode }) {
           <span><strong>Postkompass</strong><span>Orientierung bei Behördenpost</span></span>
         </Link>
         <nav aria-label="Hauptnavigation" className="home-navigation">
-          <a href="#so-funktionierts"><span className="home-mobile">So geht’s</span><span className="home-desktop">So funktioniert’s</span></a>
+          <Link to="/" hash="so-funktionierts"><span className="home-mobile">So geht’s</span><span className="home-desktop">So funktioniert’s</span></Link>
           <Link to="/ueber-uns" className="home-desktop">Über uns</Link>
         </nav>
       </div>

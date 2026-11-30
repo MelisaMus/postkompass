@@ -15,7 +15,7 @@ export const Route = createFileRoute("/ueber-uns")({
 });
 
 function AboutPage() {
-  return <BriefShell steps={false}><main className="page-main legal-page">
+  return <BriefShell steps={false}><main id="hauptinhalt" className="page-main legal-page">
     <Link to="/" className="legal-back"><ArrowLeft size={18}/> Zur Startseite</Link>
     <h1>Warum es Postkompass gibt</h1>
     <p>Mit 15 Jahren kam ich als Kriegsflüchtling aus Bosnien nach Deutschland. Schon damals habe ich Behördenbriefe für meine Eltern und meine Familie übersetzt.</p>

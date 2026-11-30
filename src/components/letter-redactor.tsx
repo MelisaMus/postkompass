@@ -10,6 +10,7 @@ import { LetterConsent, type ConsentOwner } from "./letter-consent";
 import type { LanguageCode } from "@/config/languages";
 import { OcrTextReview } from "./ocr-text-review";
 import type { OcrPage, OcrProgress } from "@/lib/ocr-letter";
+import { LetterProgress } from "./letter-progress";
 
 type Props = { pages: string[]; text: string; language?: LanguageCode | "de"; inputMode?: AnalysisInput; reviewSettings?: ReactNode; onCancel: () => void; onSend: (pages: string[], text: string) => Promise<void> };
 
@@ -123,6 +124,7 @@ export function LetterRedactor({ pages, text, language = "ro", inputMode = "imag
   return <Dialog open onOpenChange={(open) => { if (!open && !busy) onCancel(); }}>
     <DialogContent className="redactor-dialog" onInteractOutside={(event) => event.preventDefault()} onEscapeKeyDown={(event) => { if (busy) event.preventDefault(); }}>
       <header className="redactor-header">
+        <LetterProgress current={reviewComplete && inputMode === "image" ? 3 : 2}/>
         <DialogTitle className="flex items-center gap-2 text-xl"><ShieldCheck/> Persönliche Daten schwärzen</DialogTitle>
         <DialogDescription className="mt-2 text-base">Noch nichts gesendet. Keine automatische Erkennung. Bitte alle Seiten prüfen.</DialogDescription>
       </header>
