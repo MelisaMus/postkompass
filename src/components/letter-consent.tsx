@@ -5,6 +5,8 @@ import { Button } from "./ui/button";
 import { Bilingual, ResultCard } from "./result-card";
 import { consentGerman, consentTranslations, consentPrintLabels, helperConsent, ownConsent } from "@/config/consent";
 import type { LanguageCode } from "@/config/languages";
+import { Input } from "./ui/input";
+import { useAccess } from "./letter-session";
 
 export type ConsentOwner = "own" | "helper" | "";
 export function LetterConsent({ owner, accepted, disabled, language, onOwnerChange, onAcceptedChange }: {
@@ -12,6 +14,7 @@ export function LetterConsent({ owner, accepted, disabled, language, onOwnerChan
   onOwnerChange: (owner: ConsentOwner) => void; onAcceptedChange: (accepted: boolean) => void;
 }) {
   const firstRadio = useRef<HTMLInputElement>(null);
+  const access = useAccess();
   useEffect(() => { firstRadio.current?.focus(); }, []);
   const targetLanguage = language === "de" ? "en" : language;
   const target = language === "de" ? "" : consentTranslations[targetLanguage];
@@ -37,6 +40,7 @@ export function LetterConsent({ owner, accepted, disabled, language, onOwnerChan
     {owner && <>
       <label className="consent-choice consent-confirmation"><input type="checkbox" disabled={disabled} checked={accepted} onChange={(event) => onAcceptedChange(event.target.checked)}/><span>{owner === "own" ? ownConsent : helperConsent}</span></label>
       <a className="consent-privacy" href="/datenschutz" target="_blank" rel="noopener noreferrer">Mehr in der Datenschutzerklärung (neues Fenster).</a>
+      {access.mode === "code" && <div className="mt-4"><label className="field-label" htmlFor="access-code">Zugangscode</label><Input id="access-code" autoComplete="off" autoCapitalize="characters" spellCheck={false} disabled={disabled} value={access.code} onChange={(event) => access.setCode(event.target.value)} placeholder="z. B. GRUPPE-XXXX-XXXX"/><p className="field-hint">In der Testphase brauchst du einen Code. Er wird nur gezählt, nicht mit deinem Brief gespeichert.</p></div>}
       {owner === "helper" && <p className="mt-2 text-sm text-muted-foreground">Beratungsstellen dokumentieren die Einwilligung bitte nach ihren eigenen Regeln.</p>}
     </>}
     <p className="mt-3 text-sm text-muted-foreground">Die Auswahl gilt nur für diesen Brief und wird nicht gespeichert.</p>

@@ -7,7 +7,7 @@ import { Route } from "@/routes/index";
 
 const { analyze } = vi.hoisted(() => ({ analyze: vi.fn() }));
 vi.mock("@tanstack/react-start", () => ({ useServerFn: () => analyze }));
-vi.mock("@/lib/analyze-letter.functions", () => ({ analyzeLetter: {} }));
+vi.mock("@/lib/analyze-letter.functions", () => ({ analyzeLetter: {}, getAccessMode: async () => ({ mode: "offen" }) }));
 vi.mock("@/lib/prepare-letter", () => ({ prepareLetter: async () => [] }));
 afterEach(() => { cleanup(); vi.clearAllMocks(); });
 

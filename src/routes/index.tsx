@@ -42,7 +42,7 @@ function FilePreview({ file }: { file: File }) {
 function Index() {
   const navigate = useNavigate();
   const analyze = useServerFn(analyzeLetter);
-  const { setSession } = useLetterSession();
+  const { setSession, access } = useLetterSession();
   const uploadRef = useRef<HTMLInputElement>(null);
   const cameraRef = useRef<HTMLInputElement>(null);
   const [files, setFiles] = useState<{ id: string; file: File }[]>([]);
@@ -75,10 +75,10 @@ function Index() {
   async function sendReviewed(pages: string[], cleanText: string) {
     if (!arrival) throw new Error("Bitte das Ankunftsdatum auswählen.");
     const today = localDateInput(new Date());
-    const response = await analyze({ data: { ...reviewedAnalysisInput(inputMode, pages, cleanText), arrivalDate: arrival, today } });
+    const response = await analyze({ data: { ...reviewedAnalysisInput(inputMode, pages, cleanText), arrivalDate: arrival, today, access: access.mode === "code" ? { code: access.code, sessionId: access.sessionId } : undefined } });
     if (!response.ok) throw new Error(response.message);
     setText(""); setFiles([]);
-    setSession({ letter: response.letter, arrivalDate: arrival, today });
+    setSession({ letter: response.letter, arrivalDate: arrival, today, quota: response.quota });
     await navigate({ to: "/ergebnis", search: { sprache: translate ? language : "de" } });
   }
 

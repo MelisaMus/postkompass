@@ -762,3 +762,5 @@ svg { stroke-width: 1.8; }
 .testbench-deadline-list dd { margin: 0; }
 .testbench-deadline-list blockquote { margin-top: 12px; border-left: 2px solid var(--border); padding-left: 12px; color: var(--muted-foreground); }
 @media (max-width: 399px) { .testbench-deadline-columns { grid-template-columns: minmax(0, 1fr); } }
+
+.quota-note { margin: 0 auto 2rem; max-width: 48rem; padding: 0 1rem; text-align: center; font-size: 0.95rem; color: var(--muted-foreground); }

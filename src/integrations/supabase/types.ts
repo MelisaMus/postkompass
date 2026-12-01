@@ -14,13 +14,34 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      access_code_usage: {
+        Row: {
+          anzahl: number
+          code_hash: string
+          letzte_nutzung: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          anzahl?: number
+          code_hash: string
+          letzte_nutzung?: string | null
+        }
+        Update: {
+          anzahl?: number
+          code_hash?: string
+          letzte_nutzung?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      consume_access_code: {
+        Args: { _hash: string; _limit: number }
+        Returns: number
+      }
     }
     Enums: {
       [_ in never]: never

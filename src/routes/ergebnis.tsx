@@ -33,13 +33,14 @@ export const Route = createFileRoute("/ergebnis")({
 
 function Results() {
   const { session } = useLetterSession();
-  return <BriefShell result steps={!!session}>{session ? <LetterResults letter={session.letter} arrivalDate={session.arrivalDate} today={session.today}/> : <main id="hauptinhalt" className="page-main status-page"><div className="page-heading"><Mail className="mx-auto mb-5 text-primary" size={42}/><h1>Noch kein Brief vorhanden.</h1><p>Briefe und Ergebnisse werden nicht gespeichert.<br/>Bitte füge deinen Brief erneut hinzu.</p><Button asChild variant="action" size="touch" className="mt-6"><Link to="/">Brief hinzufügen</Link></Button></div></main>}</BriefShell>;
+  return <BriefShell result steps={!!session}>{session ? <><LetterResults letter={session.letter} arrivalDate={session.arrivalDate} today={session.today}/>{session.quota && <p className="quota-note">Noch {session.quota.remaining} von {session.quota.limit} Test-Auswertungen</p>}</> : <main id="hauptinhalt" className="page-main status-page"><div className="page-heading"><Mail className="mx-auto mb-5 text-primary" size={42}/><h1>Noch kein Brief vorhanden.</h1><p>Briefe und Ergebnisse werden nicht gespeichert.<br/>Bitte füge deinen Brief erneut hinzu.</p><Button asChild variant="action" size="touch" className="mt-6"><Link to="/">Brief hinzufügen</Link></Button></div></main>}</BriefShell>;
 }
 
 function LetterResults({ letter, arrivalDate, today }: { letter: Letter; arrivalDate: string; today: string }) {
   const { sprache } = Route.useSearch();
   const navigate = useNavigate();
   const translate = useServerFn(translateLetter);
+  const quota = useLetterSession().session?.quota;
   const language = getLanguage(sprache).code;
   const showTranslation = sprache !== "de";
   const [briefDate, setBriefDate] = useState(letter.briefdatum ?? "");
@@ -55,7 +56,7 @@ function LetterResults({ letter, arrivalDate, today }: { letter: Letter; arrival
     setTranslating(true); setTranslationError("");
     const key = `${language}:${retry}`;
     // Reuse the in-flight request across effect replay; never bill a duplicate on StrictMode mount.
-    if (requestRef.current?.key !== key) requestRef.current = { key, promise: translate({ data: { letter, language } }) };
+    if (requestRef.current?.key !== key) requestRef.current = { key, promise: translate({ data: { letter, language, ticket: quota?.ticket } }) };
     const pending = requestRef.current.promise;
     void pending.then((response) => {
       if (!active) return;

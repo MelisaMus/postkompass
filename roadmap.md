@@ -1,6 +1,7 @@
 # Brief verstehen
 - [x] CSV mit genau zwölf Werten und Fristenvergleich bei Teilweise: 52 Tests bestanden; echter Testlauf mit Brief 8 und CSV-Download auf Handy/Desktop geprüft.
-- [ ] Dritte angekündigte Korrektur an der KI-Anbindung: Inhalt fehlt, Rückfrage offen.
+- [x] Zugangscodes mit Kontingent (ZUGANG_MODUS, ZUGANGSCODES), Datenschutz-Absatz, Tests.
+- [ ] Echte Zugangscodes festlegen und Modus „code“ einschalten: wartet auf Gruppen, Kontingente und Ablaufdaten von Melisa.
 - [x] Neue Startseite für Handy und Desktop gestalten und prüfen.
 - [x] Freigegebene Gestaltung auf alle übrigen Seiten, Prüfdialoge und die vierstufige Anzeige übertragen; 119 Tests sowie alle Seiten und echten Briefablauf bei Handy-/Desktopgrößen geprüft.
 - [x] Lokale OCR mit selbst ausgelieferten Dateien und umschaltbarem Textweg ergänzen.
