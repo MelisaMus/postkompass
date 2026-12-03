@@ -81,7 +81,11 @@ export function LetterRedactor({ pages, text, language = "ro", inputMode = "imag
     start.current = null; setDraft(null);
     if (!origin || !ready || busy) return;
     const rectangle = redactionBetween(origin, point(event));
-    if (rectangle.width > 0.002 && rectangle.height > 0.002) updateMasks([...(currentMasks ?? []), rectangle]);
+    if (rectangle.width > 0.01 && rectangle.height > 0.01) { updateMasks([...(currentMasks ?? []), rectangle]); return; }
+    // A tap without dragging removes the box under the finger, so single mistakes can be fixed directly.
+    const tap = point(event); const list = currentMasks ?? [];
+    const hit = list.map((mask, index) => ({ mask, index })).reverse().find(({ mask }) => tap.x >= mask.x && tap.x <= mask.x + mask.width && tap.y >= mask.y && tap.y <= mask.y + mask.height);
+    if (hit) updateMasks(list.filter((_, index) => index !== hit.index));
   }
   function markReviewed() {
     if (onText) setTextReviewed(true);
@@ -135,12 +139,12 @@ export function LetterRedactor({ pages, text, language = "ro", inputMode = "imag
           <strong aria-live="polite">{onText ? "Eingefügter Text" : `Seite ${pageIndex + 1} von ${pages.length}`}</strong>
           <Button variant="ghost" size="icon" title="Nächste Seite" aria-label="Nächste Seite" disabled={busy || pageIndex >= pages.length - (text.trim() ? 0 : 1)} onClick={() => setPageIndex(pageIndex + 1)}><ArrowRight/></Button>
           {!onText && <>
-            <Button variant="ghost" size="icon" title="Letzte Schwärzung zurücknehmen" aria-label="Letzte Schwärzung zurücknehmen" disabled={busy || !currentMasks?.length} onClick={() => updateMasks((currentMasks ?? []).slice(0, -1))}><Undo2/></Button>
-            <Button variant="ghost" size="icon" title="Schwärzungen dieser Seite löschen" aria-label="Schwärzungen dieser Seite löschen" disabled={busy || !currentMasks?.length} onClick={() => updateMasks([])}><Trash2/></Button>
+            <Button variant="outline" title="Letzte Schwärzung zurücknehmen" aria-label="Letzte Schwärzung zurücknehmen" disabled={busy || !currentMasks?.length} onClick={() => updateMasks((currentMasks ?? []).slice(0, -1))}><Undo2/>Rückgängig</Button>
+            <Button variant="ghost" title="Schwärzungen dieser Seite löschen" aria-label="Schwärzungen dieser Seite löschen" disabled={busy || !currentMasks?.length} onClick={() => updateMasks([])}><Trash2/>Alle entfernen</Button>
           </>}
         </div>
         {onText ? <><p className="redactor-note">Namen, Anschrift und Aktenzeichen aus dem Text löschen. Briefdatum, Fristen und Inhalt lesbar lassen.</p><label htmlFor="clean-letter-text" className="field-label">Text ohne persönliche Daten</label><Textarea id="clean-letter-text" className="min-h-64" disabled={busy} maxLength={requestConfig.maxTextCharacters} value={cleanText} onChange={(event) => { setCleanText(event.target.value); setTextReviewed(false); }}/></> : <>
-          <p className="redactor-howto"><SquareDashed size={17}/> Mit dem Finger oder der Maus ein Rechteck über die Stelle ziehen.</p>
+          <p className="redactor-howto"><SquareDashed size={17}/> Mit dem Finger oder der Maus ein Rechteck über die Stelle ziehen. Vertan? Schwarzen Kasten antippen, dann verschwindet er.</p>
           <p className="redactor-note">Namen, Anschrift, Aktenzeichen und Unterschriften abdecken. Briefdatum, Fristen und Inhalt lesbar lassen.</p>
           <p className="redactor-note">Der schwarze Bereich wird vor dem Senden fest ins Bild geschrieben.</p>
           <div className="redactor-page">
