@@ -11,6 +11,8 @@
 @import "@fontsource/atkinson-hyperlegible/400.css";
 @import "@fontsource/atkinson-hyperlegible/700.css";
 @import "@fontsource/space-grotesk/700.css";
+@import "@fontsource/vazirmatn/400.css";
+@import "@fontsource/vazirmatn/700.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -764,3 +766,7 @@ svg { stroke-width: 1.8; }
 @media (max-width: 399px) { .testbench-deadline-columns { grid-template-columns: minmax(0, 1fr); } }
 
 .quota-note { margin: 0 auto 2rem; max-width: 48rem; padding: 0 1rem; text-align: center; font-size: 0.95rem; color: var(--muted-foreground); }
+
+/* Persian text: self-hosted Vazirmatn with the body font as fallback. */
+:lang(fa) { font-family: "Vazirmatn", var(--font-sans); }
+[dir="rtl"] ul, ul[dir="rtl"] { padding-right: 1.25rem; padding-left: 0; }

@@ -41,7 +41,7 @@ export async function analyze(data: { inputMode: "image" | "text"; pages: string
 }
 
 export async function translate(letter: Letter, language: string, options: AiRunOptions = {}): Promise<Letter> {
-  return requestValidJson(() => jsonResponse(translationPrompt, [{ role: "user", content: `Zielsprache: ${getLanguage(language).label}. Übersetze JSON:\n${JSON.stringify(letter)}` }], options), (value) => acceptTranslation(letter, value));
+  return requestValidJson(() => jsonResponse(translationPrompt, [{ role: "user", content: `Zielsprache: ${getLanguage(language).label}. ${getLanguage(language).translationNote}\nÜbersetze JSON:\n${JSON.stringify(letter)}` }], options), (value) => acceptTranslation(letter, value));
 }
 
 export function safeAiError(error: unknown, translation: boolean): string {

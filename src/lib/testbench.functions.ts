@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { notFound } from "@tanstack/react-router";
 import { z } from "zod";
 import { requestConfig } from "@/config/analysis";
-import { languages } from "@/config/languages";
+import { targetLanguageSchema } from "./language-schema";
 import type { Letter } from "./letter-schema";
 
 async function requireTestMode() {
@@ -24,7 +24,7 @@ export const getTestbench = createServerFn({ method: "GET" }).handler(async () =
 
 const runSchema = z.object({
   nr: z.number().int(), variante: z.enum(["Bild", "Text"]), modell: z.string().min(1).max(120),
-  sprache: z.string().refine((code) => code === "de" || languages.some((language) => language.code === code)),
+  sprache: z.union([z.literal("de"), targetLanguageSchema]),
   pages: z.array(z.string().regex(/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/).max(requestConfig.maxEncodedCharacters)).max(requestConfig.maxPages), today: z.string(),
 });
 export type TestRunResult = { jsonGueltig: boolean; versuche: number; dauer: number; fehler?: string; german?: Letter; target?: Letter };

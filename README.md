@@ -29,7 +29,7 @@ Viele Familien, die wenig Deutsch sprechen, bekommen Briefe von Jobcenter, Ausl�
 
 ### Unterstützte Sprachen
 
-Leichtes Deutsch sowie Rumänisch, Bulgarisch, Serbisch, Kroatisch, Bosnisch, Mazedonisch, Albanisch, Türkisch, Arabisch, Ukrainisch und Englisch – insgesamt elf Zielsprachen. Für Arabisch wird die Schreibrichtung angepasst. Die verfügbaren Vorlesestimmen hängen vom Browser und Gerät ab. Die Sprachliste ist in `src/config/languages.ts` konfigurierbar.
+Leichtes Deutsch sowie Rumänisch, Bulgarisch, Serbisch, Kroatisch, Bosnisch, Mazedonisch, Albanisch, Türkisch, Arabisch, Persisch (Farsi/Dari), Russisch, Ukrainisch und Englisch – insgesamt 13 Zielsprachen. Für Arabisch und Persisch wird die Schreibrichtung (rechts nach links) angepasst; deutsche Begriffe, Daten, Beträge und Uhrzeiten werden dabei isoliert, damit sie nicht verrutschen. Persisch nutzt die lokal eingebundene Schrift Vazirmatn. Hat das Gerät keine Stimme für eine Sprache, wird der Vorlese-Knopf ausgeblendet. Die verfügbaren Vorlesestimmen hängen vom Browser und Gerät ab. Die Sprachliste ist in `src/config/languages.ts` konfigurierbar.
 
 ## Grundsätze
 
@@ -214,7 +214,7 @@ Dieses Projekt steht unter der [MIT-Lizenz](LICENSE). Der Code darf frei genutzt
 
 **Postkompass** ("letter compass") is a mobile-first web app that helps social workers, legal and migration counsellors, and interpreters explain German official letters to families with limited German. It was created by an interpreter who regularly works with Roma families.
 
-Photograph, upload or paste a letter, and the app returns a structured explanation in **Easy German** plus an optional **second language** (Romanian, Bulgarian, Serbian, Croatian, Bosnian, Macedonian, Albanian, Turkish, Arabic, Ukrainian, English): sender, summary, tasks, required documents, appointments, warnings, uncertainties and **deadlines**.
+Photograph, upload or paste a letter, and the app returns a structured explanation in **Easy German** plus an optional **second language** (13 languages: Romanian, Bulgarian, Serbian, Croatian, Bosnian, Macedonian, Albanian, Turkish, Arabic, Persian (Farsi/Dari), Russian, Ukrainian, English; Arabic and Persian are shown right-to-left): sender, summary, tasks, required documents, appointments, warnings, uncertainties and **deadlines**.
 
 Before anything is sent, personal details can be **redacted on the device**: drag a rectangle over names, addresses, file numbers and signatures, and the black area is burned into fresh image pixels. Only reviewed pages and manually cleaned text leave the browser.
 

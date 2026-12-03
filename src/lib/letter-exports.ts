@@ -2,11 +2,20 @@ import type { Letter } from "./letter-schema";
 import type { CalculatedDeadline } from "./calculate-deadlines";
 import { formatDate } from "./deadlines";
 import { urgentAdvice } from "./urgent-advice";
+import { isolatePlainText } from "./bidi";
+
+function isolateTarget(target: Letter): Letter {
+  const t = isolatePlainText;
+  return { ...target, absender_ziel: t(target.absender_ziel), briefart_ziel: t(target.briefart_ziel), zusammenfassung_ziel: t(target.zusammenfassung_ziel), dringend_hinweis_ziel: t(target.dringend_hinweis_ziel),
+    todos: target.todos.map((item) => ({ ...item, text_ziel: t(item.text_ziel) })), unterlagen: target.unterlagen.map((item) => ({ ...item, ziel: t(item.ziel) })),
+    warnungen: target.warnungen.map((item) => ({ ...item, ziel: t(item.ziel) })), termine: target.termine.map((item) => ({ ...item, zweck_ziel: t(item.zweck_ziel) })), unsicherheiten_ziel: target.unsicherheiten_ziel.map(t) };
+}
 
 export const aiNotice = "Erstellt mit KI. Fehler sind möglich. Wichtige Fristen bitte immer im Original prüfen.";
 export const legalNotice = "Diese App erklärt Briefe. Sie ersetzt keine Rechtsberatung. Bei Widerspruch, Klage oder Aufenthaltsfragen: Beratungsstelle kontaktieren.";
 
-export function buildExportText(letter: Letter, target: Letter | null, letterDate: string, deadlines: CalculatedDeadline[], today = new Date().toISOString().slice(0, 10)): string {
+export function buildExportText(letter: Letter, target: Letter | null, letterDate: string, deadlines: CalculatedDeadline[], today = new Date().toISOString().slice(0, 10), targetDir: "ltr" | "rtl" = "ltr"): string {
+  if (target && targetDir === "rtl") target = isolateTarget(target);
   const advice = urgentAdvice(letter, deadlines, today);
   return [advice?.german, advice ? target?.dringend_hinweis_ziel : "", ...advice?.services.flatMap(service => [service.name, service.adresse, service.telefon, service.email, service.oeffnungszeiten, service.link, service.hinweis]) ?? [], "Postkompass", `Von wem? ${letter.absender}`, target?.absender_ziel,
     `Briefdatum laut Brief: ${letterDate ? formatDate(letterDate) : "nicht erkannt"}`,

@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { BriefShell } from "@/components/brief-shell";
 import { legal } from "@/config/legal";
+import { languages } from "@/config/languages";
 
 export const Route = createFileRoute("/barrierefreiheit")({
   head: () => ({ meta: [
@@ -25,7 +26,7 @@ export const Route = createFileRoute("/barrierefreiheit")({
       <h2 id="accessibility-strengths">Was schon gut funktioniert</h2>
       <ul className="list-disc pl-6 space-y-2">
         <li>Gut lesbare Schrift (Atkinson Hyperlegible), starke Kontraste, große Schaltflächen</li>
-        <li>Ergebnisse in Leichtem Deutsch und in 11 Sprachen</li>
+        <li>Ergebnisse in Leichtem Deutsch und in {languages.length} Sprachen</li>
         <li>Bedienung mit der Tastatur auf den wichtigsten Seiten</li>
       </ul>
     </section>

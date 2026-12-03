@@ -2,12 +2,12 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { isoDate, letterSchema, type Letter } from "./letter-schema";
 import { requestConfig } from "@/config/analysis";
-import { languages } from "@/config/languages";
+import { targetLanguageSchema } from "./language-schema";
 import type { Quota } from "./access-codes";
 
 export type LetterResponse = { ok: true; letter: Letter; quota?: Quota | undefined } | { ok: false; message: string };
 const accessSchema = z.object({ code: z.string().max(80), sessionId: z.string().uuid() }).optional();
-const languageSchema = z.string().refine((code) => languages.some((language) => language.code === code));
+const languageSchema = targetLanguageSchema;
 const inputSchema = z.object({
   inputMode: z.enum(["image", "text"]).default("image"),
   pages: z.array(z.string().regex(/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/).max(requestConfig.maxEncodedCharacters)).max(requestConfig.maxPages),

@@ -5,7 +5,8 @@ import { Download, LoaderCircle, Play, Square } from "lucide-react";
 import { StartShell } from "@/components/start-shell";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { languages } from "@/config/languages";
+import { languageDir, languages } from "@/config/languages";
+import { BidiText } from "@/components/bidi-text";
 import { testbenchConfig, type TestVariant } from "@/config/testbench";
 import { getTestbench, runTestLetter } from "@/lib/testbench.functions";
 import { buildCsv, compareDeadlines, gradeDeadlines, gradeQuote, gradeUrgent, letterDeadlines, letterText, testLetters, type DeadlineComparisonItem, type Grade, type TestRun } from "@/lib/testbench";
@@ -80,7 +81,7 @@ function TestBench() {
     <label className="field-label" htmlFor="test-language">Zielsprache</label>
     <select id="test-language" value={language} onChange={(event) => setLanguage(event.target.value)}>
       <option value="de">Nur Leichtes Deutsch</option>
-      {languages.map((item) => <option key={item.code} value={item.code}>{item.label}</option>)}
+      {languages.map((item) => <option key={item.code} value={item.code}>{item.label} · {item.native}</option>)}
     </select>
     <div className="testbench-actions">
       <Button variant="action" disabled={busy || jobs.length === 0} onClick={() => { void start(); }}>{busy ? <LoaderCircle className="animate-spin"/> : <Play/>}Testlauf starten ({jobs.length})</Button>
@@ -112,7 +113,7 @@ function RunCard({ run, onChange }: { run: TestRun; onChange: (patch: Partial<Te
     </div>}
     {run.german && <div className="testbench-columns">
       <div><h3>Leichtes Deutsch</h3><p>{run.german.zusammenfassung_de}</p><ul>{run.german.todos.map((todo, index) => <li key={index}>{todo.text_de}</li>)}</ul><h4>Warnungen</h4><ul>{run.german.warnungen.map((warning, index) => <li key={index}>{warning.de}</li>)}</ul></div>
-      <div lang={run.sprache} dir={run.sprache === "ar" ? "rtl" : undefined}><h3>Übersetzung</h3>{run.target ? <><p>{run.target.zusammenfassung_ziel}</p><ul>{run.target.todos.map((todo, index) => <li key={index}>{todo.text_ziel}</li>)}</ul><h4>Warnungen</h4><ul>{run.target.warnungen.map((warning, index) => <li key={index}>{warning.ziel}</li>)}</ul></> : <p>Keine Übersetzung.</p>}</div>
+      <div lang={run.sprache} dir={languageDir(run.sprache)}><h3>Übersetzung</h3>{run.target ? <><p><BidiText text={run.target.zusammenfassung_ziel} language={run.sprache}/></p><ul>{run.target.todos.map((todo, index) => <li key={index}><BidiText text={todo.text_ziel} language={run.sprache}/></li>)}</ul><h4>Warnungen</h4><ul>{run.target.warnungen.map((warning, index) => <li key={index}><BidiText text={warning.ziel} language={run.sprache}/></li>)}</ul></> : <p>Keine Übersetzung.</p>}</div>
     </div>}
     <Choice label="Leichtes Deutsch" options={[1, 2, 3, 4, 5] as const} value={run.deutsch as 1 | undefined} onChange={(value) => onChange({ deutsch: value })}/>
     <Choice label="Übersetzung" options={[1, 2, 3, 4, 5] as const} value={run.uebersetzung as 1 | undefined} onChange={(value) => onChange({ uebersetzung: value })}/>

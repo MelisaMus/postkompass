@@ -1,7 +1,8 @@
 import { TriangleAlert, MapPin, Phone, ExternalLink, Clock3, Mail } from "lucide-react";
 import { ResultCard } from "./result-card";
 import { adviceTitle } from "@/config/urgent-advice";
-import type { LanguageCode } from "@/config/languages";
+import { languageDir, type LanguageCode } from "@/config/languages";
+import { BidiText } from "./bidi-text";
 import { internationalPhone, type AdviceService } from "@/lib/urgent-advice";
 
 export function UrgentAdviceNotice({ german, target, services, language, translating, showTranslation }: {
@@ -11,7 +12,7 @@ export function UrgentAdviceNotice({ german, target, services, language, transla
     <ResultCard title={adviceTitle} icon={TriangleAlert} className="urgent-advice-notice" germanText={german} translatedText={target} language={language} translating={translating} showTranslation={showTranslation}>
       <div className="bilingual urgent-advice-copy">
         {german.split("\n\n").slice(1).map((paragraph, index) => <p key={index}>{paragraph}</p>)}
-        {showTranslation && target && <p className="translation" lang={language} dir={language === "ar" ? "rtl" : "ltr"}>{target}</p>}
+        {showTranslation && target && <p className="translation" lang={language} dir={languageDir(language)}><BidiText text={target} language={language}/></p>}
       </div>
       {services.length > 0 && <ul className="advice-services">{services.map((service, index) => {
         const phone = internationalPhone(service.telefon);

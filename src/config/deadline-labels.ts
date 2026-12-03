@@ -10,6 +10,8 @@ export const deadlineLabels: Record<LanguageCode, { latest: string; recommendati
   sq: { latest: "Më së voni", recommendation: "Rekomandim: përfundo deri më", check: "Kontrollo afatin në letrën origjinale." },
   tr: { latest: "En geç", recommendation: "Öneri: şu tarihe kadar tamamla", check: "Son tarihi asıl mektupta kontrol et." },
   ar: { latest: "آخر موعد", recommendation: "التوصية: أنجز بحلول", check: "تحقق من الموعد النهائي في الرسالة الأصلية." },
+  fa: { latest: "حداکثر تا", recommendation: "پیشنهاد: انجام بده تا", check: "مهلت را در نامهٔ اصلی بررسی کن." },
+  ru: { latest: "Не позднее", recommendation: "Рекомендация: выполни до", check: "Проверь срок в оригинальном письме." },
   uk: { latest: "Не пізніше", recommendation: "Рекомендація: виконай до", check: "Перевір строк в оригінальному листі." },
   en: { latest: "At the latest", recommendation: "Recommendation: complete by", check: "Check the deadline in the original letter." },
 };

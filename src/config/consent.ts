@@ -12,6 +12,8 @@ export const consentTranslations: Record<LanguageCode, string> = {
   sq: "Duam ta shpjegojmë letrën tënde me një program kompjuterik. Fillimisht i mbulojmë emrat dhe numrat me të zezë. Letra i dërgohet për pak kohë një kompanie në SHBA (OpenAI). Postkompass nuk ruan asgjë. Nuk je i detyruar të pranosh. A je dakord?",
   tr: "Mektubunu bir bilgisayar programıyla açıklamak istiyoruz. Önce isimleri ve numaraları siyahla kapatıyoruz. Mektup kısa süreliğine ABD'deki bir şirkete (OpenAI) gönderiliyor. Postkompass hiçbir şey kaydetmiyor. Kabul etmek zorunda değilsin. Kabul ediyor musun?",
   ar: "نريد شرح رسالتك باستخدام برنامج كمبيوتر. أولاً نغطي الأسماء والأرقام باللون الأسود. تُرسل الرسالة لفترة قصيرة إلى شركة في الولايات المتحدة (OpenAI). لا يحفظ Postkompass أي شيء. لست مجبراً على الموافقة. هل توافق؟",
+  fa: "می‌خواهیم نامهٔ تو را با یک برنامهٔ کامپیوتری توضیح دهیم. اول نام‌ها و شماره‌ها را سیاه می‌کنیم. نامه برای مدت کوتاهی به یک شرکت در آمریکا (OpenAI) فرستاده می‌شود. Postkompass چیزی را ذخیره نمی‌کند. مجبور نیستی موافقت کنی. آیا موافق هستی؟",
+  ru: "Мы хотим объяснить твоё письмо с помощью компьютерной программы. Сначала мы закрываем имена и номера чёрным цветом. Письмо ненадолго отправляется в компанию в США (OpenAI). Postkompass ничего не сохраняет. Ты не обязан соглашаться. Ты согласен?",
   uk: "Ми хочемо пояснити твій лист за допомогою комп’ютерної програми. Спочатку закриваємо імена та номери чорним кольором. Лист ненадовго надсилається компанії у США (OpenAI). Postkompass нічого не зберігає. Ти не зобов’язаний погоджуватися. Ти згоден?",
   en: "We would like to explain your letter using a computer program. First, we cover names and numbers in black. The letter is briefly sent to a company in the USA (OpenAI). Postkompass does not save anything. You do not have to agree. Do you agree?",
 };
@@ -27,6 +29,8 @@ export const consentPrintLabels: Record<LanguageCode, { title: string; date: str
   sq: { title: "Pëlqimi", date: "Data", signature: "Nënshkrimi" },
   tr: { title: "Onay", date: "Tarih", signature: "İmza" },
   ar: { title: "الموافقة", date: "التاريخ", signature: "التوقيع" },
+  fa: { title: "رضایت", date: "تاریخ", signature: "امضا" },
+  ru: { title: "Согласие", date: "Дата", signature: "Подпись" },
   uk: { title: "Згода", date: "Дата", signature: "Підпис" },
   en: { title: "Consent", date: "Date", signature: "Signature" },
 };

@@ -30,6 +30,7 @@ Fülle zu jedem Feld mit Endung _de das entsprechende Feld mit Endung _ziel. Bei
 Übersetze auch dringend_hinweis_de vollständig in dringend_hinweis_ziel, einschließlich Überschrift, „Nimm diesen Brief mit.“ und gegebenenfalls dem Hinweis auf Dolmetscherin/Sozialarbeiterin. Erhalte Absatzumbrüche. Der Text ist ein von der App vorgegebener Sicherheitshinweis, keine neue Rechtsberatung. dringend_beratung und dringend_grund niemals ändern.
 Schreibe so einfach wie das Original: kurze Sätze, Alltagssprache, Du-Form beziehungsweise die übliche vertraute Anrede der Zielsprache.
 Deutsche Behördenbegriffe (z.B. Jobcenter, Widerspruch, Kindergeld, Bürgergeld) beim ersten Vorkommen in der Zielsprache erklären oder übersetzen und den deutschen Begriff in Klammern erhalten, damit die Familie ihn bei der Behörde wiedererkennt. Beispiel Rumänisch: „contestație (Widerspruch)“. Wenn der Begriff auch in der Zielsprache identisch ist, keine künstliche Doppelung erzeugen.
+Das gilt besonders für Begriffe, die die Person im Brief oder bei der Behörde wiederfindet, z. B. (Widerspruch), (Versäumnisurteil). Daten, Beträge, Aktenzeichen und Uhrzeiten unverändert übernehmen.
 Füge außer diesen deutschen Begriffen in Klammern nichts hinzu und lass nichts weg.
 Alle anderen Felder müssen exakt identisch bleiben, einschließlich Reihenfolge, IDs, Originalzitate, Datumsangaben, Zahlen, Beträge, Orte, boolesche Werte und Aktenzeichenstatus.
 Zahlen in übersetzten Texten im exakt gleichen Ziffernformat erhalten. Zahlen nicht ausschreiben oder neue Zahlen ergänzen.

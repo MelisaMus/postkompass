@@ -9,7 +9,8 @@ import { Bilingual, ResultCard } from "@/components/result-card";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { getLanguage, languages } from "@/config/languages";
+import { getLanguage, languageDir, languages } from "@/config/languages";
+import { BidiText } from "@/components/bidi-text";
 import { deadlineLabels } from "@/config/deadline-labels";
 import { useLetterSession } from "@/components/letter-session";
 import { translateLetter } from "@/lib/analyze-letter.functions";
@@ -70,7 +71,7 @@ function LetterResults({ letter, arrivalDate, today }: { letter: Letter; arrival
   const card = { language, translating: showTranslation && translating, showTranslation };
   const bilingual = (de: string, ziel = "") => <Bilingual de={de} target={showTranslation ? ziel : ""} language={language}/>;
   const advice = urgentAdvice(letter, deadlines, today);
-  const text = buildExportText(letter, translated, briefDate, deadlines, today);
+  const text = buildExportText(letter, translated, briefDate, deadlines, today, languageDir(language));
   const uncertainty = !briefDate || deadlines.some((deadline) => deadline.uncertain);
   const symbols = { dokument: FileText, senden: Send, termin: CalendarDays, euro: Euro, telefon: Phone, pruefen: Search };
   const dateText = briefDate ? formatDate(briefDate) : "nicht erkannt";
@@ -89,14 +90,14 @@ function LetterResults({ letter, arrivalDate, today }: { letter: Letter; arrival
         <ResultCard {...card} title="Von wem?" icon={Mail} germanText={`${letter.absender}. ${letter.briefart}. Briefdatum laut Brief: ${dateText}`} translatedText={`${translated?.absender_ziel ?? ""}. ${translated?.briefart_ziel ?? ""}`}>
           <div className="sender-name">{letter.absender || "Absender nicht erkannt"}</div>
           {bilingual(letter.briefart || "Art des Briefes nicht erkannt", translated?.briefart_ziel)}
-          {translated?.absender_ziel && <p className="mt-3 text-base text-muted-foreground" lang={language} dir={language === "ar" ? "rtl" : "ltr"}>{translated.absender_ziel}</p>}
+          {translated?.absender_ziel && <p className="mt-3 text-base text-muted-foreground" lang={language} dir={languageDir(language)}><BidiText text={translated.absender_ziel} language={language}/></p>}
           <div className="sender-meta"><span>{letter.aktenzeichen_vorhanden ? "Aktenzeichen vorhanden" : "Kein Aktenzeichen erkannt"}</span></div>
         </ResultCard>
         <ResultCard {...card} title="Worum geht es?" icon={MessageCircle} germanText={letter.zusammenfassung_de} translatedText={translated?.zusammenfassung_ziel ?? ""}>{bilingual(letter.zusammenfassung_de, translated?.zusammenfassung_ziel)}</ResultCard>
         <ResultCard {...card} title="Was musst du tun?" icon={ListChecks} germanText={letter.todos.map((item) => item.text_de).join(" ")} translatedText={translated?.todos.map((item) => item.text_ziel).join(" ") ?? ""}>
           {letter.todos.length ? <div className="todo-list">{letter.todos.map((todo, index) => {
             const Symbol = symbols[todo.symbol]; const deadline = deadlines.find((item) => item.id === todo.frist_id);
-            return <div className={`todo ${checked.includes(index) ? "done" : ""}`} key={index}><Checkbox id={`task-${index}`} className="todo-checkbox" checked={checked.includes(index)} onCheckedChange={(value) => setChecked((previous) => value ? [...previous, index] : previous.filter((item) => item !== index))} aria-label={todo.text_de}/><label htmlFor={`task-${index}`}><div className="bilingual"><p><Symbol size={17} className="todo-symbol"/>{todo.text_de}</p>{translated?.todos[index]?.text_ziel && <p className="translation" lang={language} dir={language === "ar" ? "rtl" : "ltr"}>{translated.todos[index]?.text_ziel}</p>}</div>{deadline && <span className="todo-deadline"><Clock3 size={12}/>{deadline.date ? `bis ${formatDate(deadline.date)}` : "Frist bitte selbst prüfen"}</span>}</label></div>;
+            return <div className={`todo ${checked.includes(index) ? "done" : ""}`} key={index}><Checkbox id={`task-${index}`} className="todo-checkbox" checked={checked.includes(index)} onCheckedChange={(value) => setChecked((previous) => value ? [...previous, index] : previous.filter((item) => item !== index))} aria-label={todo.text_de}/><label htmlFor={`task-${index}`}><div className="bilingual"><p><Symbol size={17} className="todo-symbol"/>{todo.text_de}</p>{translated?.todos[index]?.text_ziel && <p className="translation" lang={language} dir={languageDir(language)}><BidiText text={translated.todos[index]?.text_ziel ?? ""} language={language}/></p>}</div>{deadline && <span className="todo-deadline"><Clock3 size={12}/>{deadline.date ? `bis ${formatDate(deadline.date)}` : "Frist bitte selbst prüfen"}</span>}</label></div>;
           })}</div> : <p className="text-muted-foreground">Keine Aufgaben im Brief erkannt.</p>}
         </ResultCard>
         <ResultCard {...card} title="Was brauchst du?" icon={FileText} germanText={letter.unterlagen.map((item) => item.de).join(". ")} translatedText={translated?.unterlagen.map((item) => item.ziel).join(". ") ?? ""}>
@@ -112,7 +113,7 @@ function LetterResults({ letter, arrivalDate, today }: { letter: Letter; arrival
             {deadline.recommendation && <div className="deadline-recommendation">Empfehlung: bis <strong>{formatDate(deadline.recommendation)}</strong> erledigen.</div>}
             {deadline.uncertain && <p className="deadline-label">Frist bitte selbst prüfen</p>}
             {deadline.date && <p className="deadline-label">{daysUntil(deadline.date, new Date(`${today}T12:00:00`)) < 0 ? "Frist bereits abgelaufen" : `Noch ${daysUntil(deadline.date, new Date(`${today}T12:00:00`))} Tage`}</p>}
-            {showTranslation && <p className="translation mt-3 text-base leading-relaxed" lang={language} dir={language === "ar" ? "rtl" : "ltr"}>{targetDeadline}</p>}
+            {showTranslation && <p className="translation mt-3 text-base leading-relaxed" lang={language} dir={languageDir(language)}><BidiText text={targetDeadline} language={language}/></p>}
             <details className="deadline-quote"><summary>So steht es im Brief</summary><blockquote className="mt-2">„{deadline.quote}“</blockquote></details>
           </ResultCard>;
         }) : <ResultCard {...card} title="Bis wann?" icon={Clock3} germanText="Keine Frist im Brief erkannt." translatedText=""><p className="text-muted-foreground">Keine Frist im Brief erkannt.</p></ResultCard>}
